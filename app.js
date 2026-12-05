@@ -45,6 +45,7 @@
 
   // Overview
   $("course").textContent = cfg.course;
+  if (cfg.simulated) document.querySelector("footer").textContent = "Simulated case study: Days 1–18 were written as an emulation of the persona, not a real diary. Later days are logged through the daily form.";
   $("title").textContent = cfg.title;
   $("who").textContent = cfg.name + " · " + cfg.persona.join(" · ");
   const shownDay = Math.min(Math.max(todayN, 0), cfg.days);
@@ -107,7 +108,7 @@
       e.meat ? `<span class="tag">Meat</span>` : `<span class="tag accent">No meat</span>`,
       e.gym_min ? `<span class="tag">Gym ${e.gym_min}m</span>` : "",
       e.trip ? `<span class="tag accent">Trip</span>` : "",
-      late ? `<span class="tag">Logged later</span>` : "",
+      e.simulated ? `<span class="tag">Simulated</span>` : late ? `<span class="tag">Logged later</span>` : "",
     ].join("");
     const row = (k, v) => (v === "" || v == null ? "" : `<dt>${k}</dt><dd>${esc(v)}</dd>`);
     cards.insertAdjacentHTML("beforeend", `
@@ -118,7 +119,7 @@
           ${row("Commute / trip", e.commute + (e.travel_min ? ` (${e.travel_min} min, ${e.km} km)` : ""))}${row("Trip place", e.trip)}
           ${row("Gym", e.gym_type + (e.gym_min ? ` — ${e.gym_min} min` : ""))}${row("Screen time", e.screen_hours + " h")}
           ${row("Power saving", e.power)}${row("Progress", e.progress)}
-          ${late ? row("Logged on", e.logged_on) : ""}
+          ${late && !e.simulated ? row("Logged on", e.logged_on) : ""}
         </dl><p class="note">${esc(e.note)}</p></div>
       </details>`);
   });

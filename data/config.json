@@ -1,6 +1,6 @@
 {
   "title": "My Carbon Footprint: 30-Day Challenge",
-  "course": "EDSD 512: Fundamentals of Sustainable Development, Kathmandu University",
+  "course": "Simulated case study · based on the EDSD 512 30-day challenge brief",
   "name": "Aayush Subedi",
   "start_date": "2026-11-17",
   "days": 30,
@@ -33,22 +33,81 @@
     "unit": "t CO₂e / year",
     "measured": "First measured 22 Nov 2026; re-checked 5 Dec 2026 with the same result",
     "screenshot": "assets/baseline-footprint.jpg",
-    "breakdown": { "Household": 2.0, "Transport": 0.7, "Energy": 0.3, "Water": 0.0, "Waste": 0.0, "Food": 2.5, "Office": 0.2 }
+    "breakdown": {
+      "Household": 2.0,
+      "Transport": 0.7,
+      "Energy": 0.3,
+      "Water": 0.0,
+      "Waste": 0.0,
+      "Food": 2.5,
+      "Office": 0.2
+    }
   },
   "final": null,
   "routine": {
-    "Sunday":    { "workday": true,  "meat": "No",               "gym_type": "Push (chest, shoulders, triceps)", "gym_min": 60, "screen_hours": 10 },
-    "Monday":    { "workday": true,  "meat": "No",               "gym_type": "Pull (back, biceps)",              "gym_min": 60, "screen_hours": 10 },
-    "Tuesday":   { "workday": true,  "meat": "No",               "gym_type": "Legs and core",                    "gym_min": 60, "screen_hours": 10 },
-    "Wednesday": { "workday": true,  "meat": "Yes — mutton",  "gym_type": "Push (chest, shoulders, triceps)", "gym_min": 60, "screen_hours": 10 },
-    "Thursday":  { "workday": true,  "meat": "Yes — chicken", "gym_type": "Pull (back, biceps)",              "gym_min": 60, "screen_hours": 10 },
-    "Friday":    { "workday": true,  "meat": "No — challenge: Friday meat dropped", "gym_type": "Legs and core", "gym_min": 60, "screen_hours": 10 },
-    "Saturday":  { "workday": false, "meat": "No",               "gym_type": "Cardio and mobility",              "gym_min": 45, "screen_hours": 5 }
+    "Sunday": {
+      "workday": true,
+      "meat": "No",
+      "gym_type": "Push (chest, shoulders, triceps)",
+      "gym_min": 60,
+      "screen_hours": 10
+    },
+    "Monday": {
+      "workday": true,
+      "meat": "No",
+      "gym_type": "Pull (back, biceps)",
+      "gym_min": 60,
+      "screen_hours": 10
+    },
+    "Tuesday": {
+      "workday": true,
+      "meat": "No",
+      "gym_type": "Legs and core",
+      "gym_min": 60,
+      "screen_hours": 10
+    },
+    "Wednesday": {
+      "workday": true,
+      "meat": "Yes — mutton",
+      "gym_type": "Push (chest, shoulders, triceps)",
+      "gym_min": 60,
+      "screen_hours": 10
+    },
+    "Thursday": {
+      "workday": true,
+      "meat": "Yes — chicken",
+      "gym_type": "Pull (back, biceps)",
+      "gym_min": 60,
+      "screen_hours": 10
+    },
+    "Friday": {
+      "workday": true,
+      "meat": "No — challenge: Friday meat dropped",
+      "gym_type": "Legs and core",
+      "gym_min": 60,
+      "screen_hours": 10
+    },
+    "Saturday": {
+      "workday": false,
+      "meat": "No",
+      "gym_type": "Cardio and mobility",
+      "gym_min": 45,
+      "screen_hours": 5
+    }
   },
   "commute": {
-    "workday": { "text": "Public bus Kaushaltar ⇄ Babarmahal", "km": 21, "travel_min": 90 },
-    "holiday": { "text": "Saturday holiday — no office commute (write the trip below if you went somewhere)", "km": 0, "travel_min": 0 }
+    "workday": {
+      "text": "Public bus Kaushaltar ⇄ Babarmahal",
+      "km": 21,
+      "travel_min": 90
+    },
+    "holiday": {
+      "text": "Saturday holiday — no office commute (write the trip below if you went somewhere)",
+      "km": 0,
+      "travel_min": 0
+    }
   },
   "power_default": "- Switched off unused lights\n- Unplugged phone and laptop chargers after charging\n- TV and Wi-Fi off at night",
-  "breakfast": "2 boiled eggs"
+  "breakfast": "2 boiled eggs",
+  "simulated": true
 }

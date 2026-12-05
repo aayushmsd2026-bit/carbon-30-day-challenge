@@ -1,5 +1,7 @@
 # My Carbon Footprint: 30-Day Challenge
 
+> **Simulated case study.** Days 1–18 (`"simulated": true` in `data/entries.json`) were written as an emulation of the persona, not a real diary. The site labels them.
+
 The daily journal for my EDSD 512 assignment (Kathmandu University). It runs from 17 November to 16 December 2026.
 
 **How entries work:** every day is pre-filled from my usual routine. I check it, change anything that was different, and write the journal note myself. Then I submit. Nothing is saved until I confirm it, so the site shows a real record. Days logged after their date get a "Logged later" tag.
