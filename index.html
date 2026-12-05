@@ -14,7 +14,7 @@
       <a href="#calendar">Calendar</a>
       <a href="#journal">Journal</a>
       <a href="#charts">Charts</a>
-      <a href="#insights">Insights</a>
+      <a href="#insights">Data story</a>
       <a href="#reflection">Reflection</a>
     </nav>
   </header>
@@ -90,13 +90,77 @@
     </section>
 
     <section id="insights">
-      <h2>Insights</h2>
-      <p class="muted lead">Worked out from the journal entries, so they update every night.</p>
-      <div class="insights" id="insightCards"></div>
-      <div class="card">
-        <h3>What would actually move the WWF score?</h3>
-        <p class="muted small">Change in my yearly footprint, using the calculator's own formula and my starting inputs.</p>
-        <table class="whatif" id="whatIf"></table>
+      <h2>The data story</h2>
+      <p class="muted lead">Every number here is calculated from the journal and the WWF calculator's own formula. It updates each night as new days are added.</p>
+      <div id="story">
+        <div class="heads" id="heads"></div>
+
+        <div class="card"><h3>Takeaways so far</h3><ol class="takeaways" id="takeaways"></ol></div>
+
+                  <div class="card"><h3>Where I stand</h3><p class="muted small">Tonnes CO₂e per person per year</p><div id="standChart"></div></div>
+          <div class="card"><h3>What my 5.8 t is made of</h3><p class="muted small">Green = the two biggest parts, both mostly outside my control in the calculator</p><div id="splitChart"></div></div>
+
+        <div class="card">
+          <h3>Where my time goes vs where my carbon goes</h3>
+          <p class="muted small">Average day in the journal (16 waking hours) against my calculator footprint</p>
+          <div class="tc" id="timeCarbon"></div>
+          <p class="callout" id="timeCarbonNote"></p>
+        </div>
+
+        <div class="card">
+          <h3>Start vs measured: re-running the calculator with real data</h3>
+          <p class="muted small">At the start I guessed some inputs. The journal measured them.</p>
+          <div class="scroll"><table class="tbl" id="assumed"></table></div>
+        </div>
+
+        <div class="card">
+          <h3>Week by week</h3>
+          <p class="muted small">Green = best week for that row</p>
+          <div class="scroll"><table class="tbl wk" id="weeks"></table></div>
+        </div>
+
+        <div class="card">
+          <h3>Screen time</h3>
+          <p class="muted small">Hours a day. Lighter bars = Saturdays. Dashed line = what I told the calculator.</p>
+          <div id="screenChart"></div>
+          <div class="facts" id="screenFacts"></div>
+        </div>
+
+                  <div class="card">
+            <h3>Commute</h3>
+            <p class="muted small">My 126 km/week to the office, priced by the calculator</p>
+            <div id="commuteChart"></div>
+            <div class="facts" id="commuteFacts"></div>
+          </div>
+          <div class="card">
+            <h3>Gym</h3>
+            <p class="muted small">Minutes a day</p>
+            <div id="gymChart"></div>
+            <div class="facts" id="gymFacts"></div>
+          </div>
+
+        <div class="card">
+          <h3>Food: what the calculator says vs a real-world estimate</h3>
+          <p class="muted small">My weekly diet with global average emission factors (Poore &amp; Nemecek 2018, via Our World in Data). Rice 150 g per meal twice a day, 2 eggs a day, meat 150 g per meat day.</p>
+          <div id="foodChart"></div>
+          <div class="facts" id="foodFacts"></div>
+          <p class="callout" id="foodNote"></p>
+        </div>
+
+        <div class="card">
+          <h3>Which levers actually move the WWF score?</h3>
+          <p class="muted small">Change in my yearly footprint from one change, all else as at the start. Green = lower, red = higher.</p>
+          <div id="levers"></div>
+        </div>
+
+        <details class="card method">
+          <summary><h3>Method and sources</h3></summary>
+          <p>WWF score: the factors in the WWF India calculator's own code (bus 0.1 kg CO₂e/km, scooter 0.09, car 0.21, electricity 0.7 kg/unit, 0.5 t per household member, mixed diet 2.5 t). Home electricity, water and waste are divided by 4 people.</p>
+          <p>Measured values come from the journal. My family's share of the meter is 4 of 7 people in the building.</p>
+          <p>Food estimate: kg CO₂e per kg of food from Poore &amp; Nemecek (2018), processed by Our World in Data. Mutton 39.7, chicken 9.9, eggs 4.7, rice 4.5, pulses 1.8, vegetables 0.5. These are global averages, so treat them as an estimate, not a measurement.</p>
+          <p>Averages: Nepal about 2 t CO₂e per person (Our World in Data, 2024). World, India and the 1.5 °C target as shown on the WWF calculator.</p>
+          <p>Time: 16 waking hours. Eating is assumed at 1.5 hours a day. Screen time includes office work.</p>
+        </details>
       </div>
     </section>
 
@@ -108,5 +172,6 @@
 
   <footer class="muted small">Every entry is confirmed by me through a daily log form. Days logged after the date are marked “logged later”.</footer>
   <script src="app.js"></script>
+  <script src="insights.js"></script>
 </body>
 </html>

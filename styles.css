@@ -98,6 +98,53 @@ h3 { font-size: 17px; margin: 0 0 10px; }
 .chart .axis { stroke: var(--line); }
 .chart text { fill: var(--muted); font-size: 9px; font-family: inherit; }
 .lead { margin: -10px 0 18px; }
+.heads { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 12px; }
+.stat.lg { text-align: left; padding: 20px 22px; }
+.stat.lg .big { font-size: 34px; color: var(--accent); }
+.stat .h { font-weight: 600; font-size: 15px; margin: 2px 0; }
+.takeaways { margin: 0; padding: 0; list-style: none; counter-reset: t; }
+.takeaways li { display: flex; gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); font-size: 15px; }
+.takeaways li:first-child { border-top: 0; }
+.takeaways .num { flex: 0 0 24px; height: 24px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 13px; display: grid; place-items: center; }
+.svg { width: 100%; height: auto; display: block; overflow: visible; }
+.svg .lbl { fill: var(--text); font-size: 12px; }
+.svg .val, .svg .tick { fill: var(--muted); font-size: 11px; }
+.svg .tick { font-size: 10px; }
+.svg .bar { fill: var(--accent); }
+.svg .bar-hl { fill: var(--accent); }
+.svg .bar { fill: var(--muted); opacity: .45; }
+.svg .bar-hl, #levers .bar, #screenChart .bar, #gymChart .bar { fill: var(--accent); opacity: 1; }
+.svg .bar-soft { fill: var(--accent); opacity: .4; }
+.svg .bar-bad { fill: #ff453a; }
+.svg .axis { stroke: var(--line); }
+.svg .avgline { stroke: var(--text); stroke-width: 1; opacity: .55; }
+.svg .refline { stroke: #ff9f0a; stroke-width: 1.4; stroke-dasharray: 5 4; }
+.callout { margin: 16px 0 0; padding: 12px 14px; border-radius: 12px; background: var(--accent-soft); font-size: 15px; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin-top: 14px; }
+.facts.f2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.fact { background: var(--bg); border-radius: 12px; padding: 12px 14px; }
+.fact .v { font-size: 20px; font-weight: 700; letter-spacing: -.01em; }
+.tc-head, .tc-row { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 14px; align-items: center; }
+.tc-head { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+.tc-row { padding: 8px 0; border-top: 1px solid var(--line); font-size: 14px; }
+.tc-row .lbl { display: flex; flex-direction: column; }
+.tc-bar { position: relative; height: 22px; background: var(--bg); border-radius: 6px; overflow: hidden; display: flex; align-items: center; }
+.tc-bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 6px; }
+.tc-bar i.t { background: #0a84ff; opacity: .75; }
+.tc-bar i.c { background: var(--accent); }
+.tc-bar b { position: relative; font-size: 12px; padding-left: 8px; }
+.scroll { overflow-x: auto; }
+.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
+.tbl th { text-align: left; font-weight: 600; font-size: 13px; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: bottom; }
+.tbl th .small { display: block; font-weight: 400; }
+.tbl td { padding: 9px 10px; border-top: 1px solid var(--line); white-space: nowrap; }
+.tbl tr.tot td { font-weight: 600; border-top: 2px solid var(--text); }
+.tbl.wk td:not(:first-child), .tbl.wk th:not(:first-child) { text-align: center; }
+.tbl td.best { background: var(--accent-soft); color: var(--accent); font-weight: 700; border-radius: 6px; }
+.method summary { list-style: none; cursor: pointer; }
+.method summary::-webkit-details-marker { display: none; }
+.method summary h3 { margin: 0; }
+.method p { font-size: 14px; color: var(--muted); }
 .insights { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; margin-bottom: 12px; }
 .insight { background: var(--bg2); border-radius: var(--radius); padding: 20px 22px; }
 .insight .big { color: var(--accent); }
@@ -113,6 +160,8 @@ h3 { font-size: 17px; margin: 0 0 10px; }
 .prose p { margin: 0 0 12px; font-size: 16px; }
 footer { text-align: center; padding: 30px 20px 50px; }
 @media (max-width: 640px) {
+  .heads { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tc-head, .tc-row { grid-template-columns: 1fr 1fr 1fr; gap: 8px; font-size: 12px; }
   .grid2, .footprint { grid-template-columns: 1fr; }
   .entry dl { grid-template-columns: 1fr; gap: 0 0; }
   .entry dt { margin-top: 6px; }
