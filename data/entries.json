@@ -430,5 +430,30 @@
     "simulated": true,
     "plastic": 2,
     "plastic_note": "Refused 2 plastic bags (Bhatbhateni, kirana pasal)"
+  },
+  {
+    "date": "2026-12-06",
+    "day": 20,
+    "weekday": "Sunday",
+    "meals": "Breakfast: 2 boiled eggs\nLunch: packed lunch from home: roti and tarkari\nDinner: roti, paneer and peas",
+    "meat": false,
+    "meat_detail": "No",
+    "eggs": 2,
+    "commute": "Public bus Kaushaltar ⇄ Babarmahal",
+    "travel_min": 95,
+    "km": 21,
+    "trip": "",
+    "gym_type": "Push (chest, shoulders, triceps)",
+    "gym_min": 65,
+    "screen_hours": 10.5,
+    "power": "- Lights and chargers off before bed\n- Router off at 11 pm",
+    "plastic": 0,
+    "plastic_note": "No shopping today; cloth bag stayed in my office bag",
+    "progress": "No meat today. Meter: 45 units this week",
+    "note": "Meter reading: 45 units this week. The number moves a little up and down, but it isn't trending. Switching off is a good habit, but alone it isn't a climate strategy.",
+    "note_id": "sun-meter-1",
+    "logged_on": "2026-12-06",
+    "issue": 0,
+    "simulated": true
   }
 ]
