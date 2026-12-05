@@ -1,0 +1,42 @@
+{
+  "title": "Reflection",
+  "sections": [
+    {
+      "h": "1. My footprint: start and end",
+      "p": [
+        "I started at 5.8 tonnes of CO₂e a year on the WWF India calculator. Food (2.5 t) and household (2.0 t) made up almost four-fifths of it. Transport was only 0.7 t, because I have no vehicle and I go to work by public bus. After 30 days my result was {final}.",
+        "{final_comment}"
+      ]
+    },
+    {
+      "h": "2. The changes I chose and how I did them",
+      "p": [
+        "I chose two changes. First, I cut meat from three days a week to two. Wednesday (mutton) and Thursday (chicken) stayed, and Friday became meat-free. Second, I tried to switch off unused power at home. That meant lights off when leaving a room, chargers unplugged after use, and the TV and Wi-Fi router off at night.",
+        "I fixed the meat change to a weekday on purpose. A rule like “eat less meat” is easy to forget on a tired day. “No meat on Friday” is not. I failed the first Friday at a colleague's farewell lunch, and I never failed again. For the power change I involved my family. My mother is at home all day, my father works at Patan Dhoka and my brother is a student. I read the electricity meter every Sunday to see if anything changed."
+      ]
+    },
+    {
+      "h": "3. What I discovered",
+      "p": [
+        "The biggest surprise was that the calculator cannot see my main change. It has only three diet types. Going from three meat days to two keeps me in “mixed”, so my food score stays at 2.5 t. A real 33% cut in meat days counts as zero. Small changes are exactly what most people make, so this is a serious limit of simple calculators.",
+        "The second discovery was that switching things off feels important but means little in numbers. Our weekly meter reading dropped from 47 to about 44 units, then stayed flat. For my share, that is roughly 0.02 t a year. Most of our electricity goes on my mother's cooking on the induction, not on lights. The calculator also uses India's coal-heavy grid factor, while Nepal's grid is mostly hydropower. So the real saving is even smaller.",
+        "Third, not all meat is equal. Mutton has a much larger footprint than chicken. I kept the mutton and dropped a chicken day, so I cut the lightest meat. Swapping Wednesday's mutton for chicken would probably have done more. That is a family decision, not only mine.",
+        "Finally, about a third of my footprint (2.0 t) is a fixed household amount. Nothing I did could change it. Personal action has a ceiling. Bigger loads, like the office air conditioning or my father's commute, are not in my control.",
+        "The calculator also surprised me on transport. It gives a bus 0.1 kg CO₂e per km and a petrol scooter 0.09 kg. By its numbers, my father's planned scooter would look slightly cleaner than the crowded bus. On a real bus the emissions are shared by many people, so the tool's factors can mislead."
+      ]
+    },
+    {
+      "h": "4. Beyond carbon: my wider ecological footprint",
+      "p": [
+        "Food is my first link. I eat two eggs every day and meat twice a week. Eggs and meat need land for animal feed, and that puts pressure on forests and farmland. The carbon number does not show this. Eating less meat, especially mutton, reduces land demand as well as emissions.",
+        "Water is my second link. Our house buys one water tanker a month on top of the municipal supply. Tankers in the Kathmandu Valley draw on groundwater, which is already falling. My carbon score for water is almost zero, but my water footprint is not. Using less water and collecting rainwater would reduce that pressure."
+      ]
+    },
+    {
+      "h": "5. The habit I will continue",
+      "p": [
+        "I will keep meat-free Fridays. By the end of the month it was no longer an effort. My family stopped asking about it, and Friday dinners became more varied, not less. The next step is to ask my family to replace Wednesday's mutton with chicken. That would make the habit count for more."
+      ]
+    }
+  ]
+}

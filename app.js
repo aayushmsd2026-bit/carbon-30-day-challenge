@@ -141,4 +141,83 @@
   }
   bars($("chartGym"), "gym_min", "m");
   bars($("chartScreen"), "screen_hours", "h");
+
+  // ---------- Insights ----------
+  const W = { bus: 0.1, scooter: 0.09, elec: 0.7, lpg: 2.98, water: 0.35 / 1000, waste: 0.8, paper: 6, screen: 0.02, base: 500,
+              food: { vegetarian: 1700, mixed: 2500, meat: 3300 } };
+  const BASE = { busKm: 140, scooterKm: 0, units: 115, lpg: 0.5, hh: 4, water: 6500, waste: 3.5, diet: "mixed", paper: 1.5, screen: 11 };
+  function wwf(x) { // same maths as the WWF India calculator page
+    const transport = x.busKm * 52 * W.bus + x.scooterKm * 52 * W.scooter;
+    const energy = (x.units * 12 * W.elec + x.lpg * 14.2 * 12 * W.lpg) / x.hh;
+    const household = W.base * x.hh;
+    const water = (x.water * 12 * W.water) / x.hh;
+    const waste = (x.waste * 52 * W.waste) / x.hh;
+    const office = x.paper * 12 * W.paper + x.screen * 365 * W.screen;
+    return (transport + energy + household + water + waste + W.food[x.diet] + office) / 1000;
+  }
+  const base = wwf(BASE);
+  const delta = (chg) => wwf({ ...BASE, ...chg }) - base;
+  const fmt = (d) => (Math.abs(d) < 0.005 ? "0.00 t" : (d > 0 ? "+" : "−") + Math.abs(d).toFixed(2) + " t");
+
+  const fridays = entries.filter((e) => e.weekday === "Friday");
+  const freeFri = fridays.filter((e) => !e.meat).length;
+  const weeks = entries.length / 7 || 1;
+  const meatPerWeek = entries.filter((e) => e.meat).length / weeks;
+  const meters = entries.filter((e) => e.weekday === "Sunday")
+    .map((e) => ((e.progress + " " + e.note).match(/(\d{2}) units/) || [])[1]).filter(Boolean).map(Number);
+  const tripEntries = entries.filter((e) => e.trip);
+  const totalKm = sum((e) => e.km);
+  const tripKm = tripEntries.reduce((a, e) => a + e.km, 0);
+  const eggs = sum((e) => e.eggs);
+  const fixedShare = Math.round((cfg.baseline.breakdown.Household / cfg.baseline.total) * 100);
+  const meterSave = meters.length > 1 ? (meters[0] - meters.slice(1).reduce((a, b) => a + b, 0) / (meters.length - 1)) : 0;
+  const shareUnits = (meterSave * 52 / 12) * (4 / 7); // weekly whole-house units -> my family's monthly share
+  const meterT = delta({ units: BASE.units - shareUnits });
+
+  const cardsData = [
+    [meatPerWeek.toFixed(1) + " / week", "Meat days, down from 3",
+      `${freeFri} of ${fridays.length} Fridays were meat-free. The only slip was eating out, not at home.`],
+    ["0.00 t", "What the calculator sees of that",
+      "It has only three diet types. Two meat days a week is still “Mixed”, so the food score stays at 2.5 t."],
+    [meters.length ? meters.join(" → ") : "–", "Weekly meter readings (units)",
+      meters.length > 1 ? `Switching off saved about ${Math.round(shareUnits)} units a month for my family's share, worth ${fmt(meterT)} a year in the WWF formula.` : "Readings appear each Sunday."],
+    [fixedShare + "%", "Of my footprint is fixed",
+      `The calculator adds 0.5 t for each person in the household. My 2.0 t can't change, whatever I do.`],
+    [tripEntries.length ? Math.round((tripKm / totalKm) * 100) + "%" : "0%", "Of my travel came from trips",
+      tripEntries.length ? `${tripEntries.length} Saturday trip${tripEntries.length > 1 ? "s" : ""}. One trip covers about as much distance as ${(tripKm / tripEntries.length / 21).toFixed(1)} office days by bus.` : "No trips yet."],
+    [eggs + " eggs", `About ${(eggs * 0.055).toFixed(1)} kg so far`,
+      "Not in the carbon score as a separate item, but eggs need feed, land and packaging: part of my wider ecological footprint."],
+  ];
+  $("insightCards").innerHTML = cardsData.map(([n, h, p]) =>
+    `<div class="insight"><div class="big">${esc(n)}</div><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join("");
+
+  const rows = [
+    ["Meat 3 → 2 days a week (my change)", { diet: "mixed" }, "Still counts as “Mixed diet”."],
+    ["Swap Wednesday mutton for chicken", { diet: "mixed" }, "The calculator doesn't ask which meat. In reality mutton is far worse."],
+    ["Go fully vegetarian", { diet: "vegetarian" }, "The only food change it can see."],
+    ["Switch-off savings from my meter", { units: BASE.units - shareUnits }, `About ${Math.round(shareUnits)} fewer units a month for my family's share.`],
+    ["Cut home electricity by 48 units a month", { units: BASE.units - 48 }, "About 40% of our share. Needed to move the score by 0.1 t."],
+    ["Screen time 11 → 8 hours a day", { screen: 8 }, ""],
+    ["Commute by petrol scooter instead of bus", { busKm: 14, scooterKm: 126 }, "It rates a scooter (0.09 kg/km) cleaner than a bus (0.1 kg/km) per person."],
+    ["Household of 5 instead of 4", { hh: 5 }, "Sharing a home makes my score go up, not down."],
+  ];
+  $("whatIf").innerHTML = rows.map(([label, chg, note]) => {
+    const d = delta(chg);
+    return `<tr><td>${esc(label)}${note ? `<span class="muted">${esc(note)}</span>` : ""}</td><td class="n${d > 0.005 ? " pos" : ""}">${fmt(d)}</td></tr>`;
+  }).join("");
+
+  // ---------- Reflection ----------
+  try {
+    const ref = await load("data/reflection.json");
+    const fin = cfg.final ? `${cfg.final.total} t` : "not measured yet (Day 30 is 16 December)";
+    let comment = "I expect it to stay close to 5.8 t, and the reasons are part of what I learned.";
+    if (cfg.final) {
+      const d = cfg.final.total - cfg.baseline.total;
+      comment = Math.abs(d) < 0.05 ? "The number did not move. That was a finding in itself, and the reasons are below."
+        : `That is a change of ${d > 0 ? "+" : "−"}${Math.abs(d).toFixed(1)} t.`;
+    }
+    $("reflectionBody").innerHTML = ref.sections.map((s) => `<h3>${esc(s.h)}</h3>` +
+      s.p.map((p) => `<p>${esc(p.replace("{final_comment}", comment).replace("{final}", fin))}</p>`).join("")).join("") +
+      `<p class="muted small">Part of the simulated case study.</p>`;
+  } catch (err) { $("reflectionBody").textContent = "Reflection not available."; }
 })();
