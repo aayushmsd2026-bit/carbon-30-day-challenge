@@ -16,6 +16,7 @@
       <div class="links" id="navLinks">
         <a href="#quiz">Guess</a>
         <a href="#changes">Changes</a>
+        <a href="#charts">Charts</a>
         <a href="#ba">Before &amp; after</a>
         <a href="#sim">Play</a>
         <a href="#receipt">Receipt</a>
@@ -70,7 +71,26 @@
       </div>
     </section>
 
-    <section id="ba" class="band">
+    <section id="charts" class="band">
+      <div class="wrap reveal">
+        <div class="head"><div><p class="num"></p><h2>The month in charts</h2></div><p class="lede">Every chart is drawn from the diary and the calculator’s own formula, and updates each night. Hover or tap for exact values.</p></div>
+        <div class="dash">
+          <figure class="card chart"><figcaption><h3>Where I stand</h3><p>Tonnes CO₂e per person per year</p></figcaption><div id="ch-stand"></div><p class="cn" id="nt-stand"></p></figure>
+          <figure class="card chart"><figcaption><h3>What my 5.8 t is made of</h3><p>WWF calculator, Day 1</p></figcaption><div id="ch-donut"></div><p class="cn" id="nt-donut"></p></figure>
+          <figure class="card chart"><figcaption><h3>Calculator vs my estimate</h3><p>Tonnes CO₂e a year, by category</p></figcaption><div id="ch-vs"></div><p class="cn" id="nt-vs"></p></figure>
+          <figure class="card chart w2"><figcaption><h3>Screen time, day by day</h3><p>Hours a day, laptop and phone</p></figcaption><div id="ch-screen"></div><p class="cn" id="nt-screen"></p></figure>
+          <figure class="card chart"><figcaption><h3>Meat days per week</h3><p>Before the challenge vs each week</p></figcaption><div id="ch-meat"></div><p class="cn" id="nt-meat"></p></figure>
+          <figure class="card chart w2"><figcaption><h3>Gym, day by day</h3><p>Minutes a day</p></figcaption><div id="ch-gym"></div><p class="cn" id="nt-gym"></p></figure>
+          <figure class="card chart"><figcaption><h3>Electricity meter</h3><p>Whole-building units, read every Sunday</p></figcaption><div id="ch-meter"></div><p class="cn" id="nt-meter"></p></figure>
+          <figure class="card chart"><figcaption><h3>My food, by item</h3><p>Real-world estimate, kg CO₂e a year</p></figcaption><div id="ch-food"></div><p class="cn" id="nt-food"></p></figure>
+          <figure class="card chart"><figcaption><h3>The same commute, three ways</h3><p>126 km a week, tonnes CO₂e a year</p></figcaption><div id="ch-commute"></div><p class="cn" id="nt-commute"></p></figure>
+          <figure class="card chart"><figcaption><h3>My average day</h3><p>Hours spent on each</p></figcaption><div id="ch-time"></div><p class="cn" id="nt-time"></p></figure>
+          <figure class="card chart w3"><figcaption><h3>Plastic bags refused</h3><p>Running total since Day 8</p></figcaption><div id="ch-bags"></div><p class="cn" id="nt-bags"></p></figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="ba" class="band band-off">
       <div class="wrap reveal">
         <div class="head"><div><p class="num"></p><h2>Before and after</h2></div><p class="lede">The same calculator and the same household, Day 1 against Day 30.</p></div>
         <div class="ba-grid" id="baBox"></div>
@@ -205,5 +225,6 @@
   <script src="model.js"></script>
   <script src="app.js"></script>
   <script src="story.js"></script>
+  <script src="charts.js"></script>
 </body>
 </html>

@@ -17,6 +17,7 @@ My two changes:
 | `index.html`, `styles.css` | The page. Plain HTML/CSS/JS, no build step. |
 | `model.js` | All the maths: WWF calculator factors, the food estimate (Poore & Nemecek 2018 via Our World in Data) and the numbers measured from the diary |
 | `story.js` | The interactive part: quiz, three changes scored, before/after, simulator, receipt, beyond carbon (land and water), time vs carbon, day chart, weekly table, levers, brief checklist |
+| `charts.js` | “The month in charts”: 11 plain-SVG charts (benchmarks, donut, calculator vs estimate, screen time, gym, meat per week, meter, food by item, commute, average day, plastic bags) |
 | `app.js` | Progress bar, calendar, diary cards with filters, reflection |
 | `data/reflection.json` | The written reflection (some lines fill in from the data) |
 | `data/config.json` | Challenge settings, my routine (used for pre-fill), my two changes, household, footprint results |

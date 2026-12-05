@@ -56,8 +56,8 @@
   const spy = new IntersectionObserver((es) => es.forEach((en) => {
     if (!en.isIntersecting) return;
     links.forEach((l) => l.classList.toggle("on", l.getAttribute("href") === "#" + en.target.id));
-    const on = links.find((l) => l.classList.contains("on"));
-    if (on) on.scrollIntoView({ block: "nearest", inline: "center" });
+    const on = links.find((l) => l.classList.contains("on")), bar = $("navLinks");
+    if (on && bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: on.offsetLeft - bar.clientWidth / 2 + on.clientWidth / 2, behavior: "smooth" });
   }), { rootMargin: "-45% 0px -50% 0px" });
   links.forEach((l) => { const s = document.querySelector(l.getAttribute("href")); if (s) spy.observe(s); });
 
