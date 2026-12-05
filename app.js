@@ -40,9 +40,26 @@
     const step = (t) => { const p = Math.min(1, (t - t0) / 900); b.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))).toLocaleString("en-US"); if (p < 1) requestAnimationFrame(step); };
     requestAnimationFrame(step);
   });
-  $("progText").innerHTML = (todayN > cfg.days ? `Finished: all ${cfg.days} days are in the diary. `
-    : `Day ${shownDay} of ${cfg.days}. ${logged} day${logged === 1 ? "" : "s"} in the diary; a new entry is added every night at 9 pm. `) +
-    `Case study: the diary entries are simulated, written to follow one person’s routine. <a href="#method">How this works</a>`;
+  $("ringNote").innerHTML = todayN > cfg.days ? `<b>Challenge complete</b><span>All ${cfg.days} days are in the diary.</span>`
+    : `<b>${logged} day${logged === 1 ? "" : "s"} logged</b><span>A new entry arrives every night at 9 pm. Day 30 is 16 December.</span>`;
+  $("dots").innerHTML = Array.from({ length: cfg.days }, (_, i) => {
+    const d = dateOf(i + 1), e = byDate[d];
+    const cls = e ? (e.meat ? "m" : "d") : d === todayNPT ? "t" : "";
+    return `<i class="${cls}" style="animation-delay:${200 + i * 28}ms" title="Day ${i + 1}${e ? (e.meat ? ": meat day" : ": logged") : ""}"></i>`;
+  }).join("");
+  $("progText").innerHTML = `This is a case study: the diary entries are simulated, written to follow one person’s routine. <a href="#method">How it works</a>`;
+
+  // Scroll reveal + active menu link
+  const io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }), { threshold: 0.12 });
+  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+  const links = [...document.querySelectorAll("#navLinks a")];
+  const spy = new IntersectionObserver((es) => es.forEach((en) => {
+    if (!en.isIntersecting) return;
+    links.forEach((l) => l.classList.toggle("on", l.getAttribute("href") === "#" + en.target.id));
+    const on = links.find((l) => l.classList.contains("on"));
+    if (on) on.scrollIntoView({ block: "nearest", inline: "center" });
+  }), { rootMargin: "-45% 0px -50% 0px" });
+  links.forEach((l) => { const s = document.querySelector(l.getAttribute("href")); if (s) spy.observe(s); });
 
   // Section numbers
   document.querySelectorAll("section .num").forEach((n, i) => { n.textContent = String(i + 1).padStart(2, "0"); });
@@ -94,7 +111,7 @@
     const row = (k, v) => (v === "" || v == null ? "" : `<dt>${k}</dt><dd>${esc(v)}</dd>`);
     const travel = e.travel_min ? `${e.commute} (${e.travel_min} min, ${e.km} km)` : e.commute;
     return `<details class="entry" id="e-${e.date}">
-      <summary><span class="dn">${e.day}</span><span class="hl">${esc(firstSentence(e.note))}<small>${esc(e.weekday)}, ${fmtDate(e.date)}</small></span><span class="tags">${tags}</span></summary>
+      <summary><span class="dn">${e.day}</span><span class="hl">${esc(firstSentence(e.note))}<small>${esc(e.weekday)}, ${fmtDate(e.date)} ${tags}</small></span></summary>
       <div class="body"><p class="note">${esc(e.note)}</p><dl>
         ${row("Ate", e.meals)}${row("Travel", travel)}${row("Gym", e.gym_min ? `${e.gym_type}, ${e.gym_min} min` : "Rest day")}
         ${row("Screens", e.screen_hours + " hours")}${row("Power", e.power.replace(/^- /gm, ""))}${row("Plastic", e.plastic_note)}${row("Challenge", e.progress)}
@@ -126,10 +143,11 @@
     const L = Model.land(fx), Wt = Model.water(fx), sL = Model.sum(Object.values(L)), sW = Model.sum(Object.values(Wt));
     const landLine = `one plate of mutton a week takes ${Math.round((L.Mutton / sL) * 100)}% of the farmland behind my food, about ${(L.Mutton / 508.72).toFixed(1)} ropani a year, because sheep and goats need so much grazing and feed.`;
     const waterLine = `rice is ${Math.round((Wt.Rice / sW) * 100)}% of the fresh water behind my food, about ${Math.round(Wt.Rice / 1000)},000 litres a year, because paddy fields are flooded.`;
-    $("reflectionBody").innerHTML = ref.sections.map((s) => `<h3>${esc(s.h)}</h3>` +
+    $("toc").innerHTML = ref.sections.map((s, i) => `<a href="#r${i}">${esc(s.h)}</a>`).join("");
+    $("reflectionBody").innerHTML = ref.sections.map((s, i) => `<h3 id="r${i}">${esc(s.h)}</h3>` +
       s.p.map((p) => `<p>${esc(p.replace("{final_sentence}", finalSentence).replace("{food_line}", foodLine).replace("{land_line}", landLine).replace("{water_line}", waterLine))}</p>`).join("")).join("");
   }
 
-  $("foot").innerHTML = `A case study by ${esc(cfg.name)}. Diary entries are simulated. ` +
-    `Data: WWF India Carbon Footprint Calculator; Poore &amp; Nemecek (2018) via Our World in Data.`;
+  $("foot").innerHTML = `A case study by ${esc(cfg.name)} for EDSD 512, Kathmandu University. Diary entries are simulated. ` +
+    `Data: WWF India Carbon Footprint Calculator; Poore &amp; Nemecek (2018) via Our World in Data. Colours: KU presentation palette.`;
 })();

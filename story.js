@@ -34,9 +34,9 @@
   const reShare = Math.round(((foodNow.Rice + foodNow.Eggs) / fn) * 100);
   const meatShare = Math.round(((foodNow.Mutton + foodNow.Chicken) / fn) * 100);
   $("trio").innerHTML = `
-    <div><div class="n bad">${t(startW.total)} t</div><p>My starting footprint: ${(startW.total / NEPAL).toFixed(1)} times the average person in Nepal.</p></div>
-    <div><div class="n">0.00 t</div><p>What ${M.freeFridays} meat-free Friday${M.freeFridays === 1 ? "" : "s"} did to my WWF score. Its diet boxes are too broad to see them.</p></div>
-    <div><div class="n good">${reShare}%</div><p>of my food emissions come from rice and eggs. Meat is ${meatShare}%, and most of that is one plate of mutton a week.</p></div>`;
+    <div style="--c:var(--red)"><div class="n">${t(startW.total)} t</div><p>My starting footprint: ${(startW.total / NEPAL).toFixed(1)} times the average person in Nepal.</p></div>
+    <div style="--c:var(--navy)"><div class="n">0.00 t</div><p>What ${M.freeFridays} meat-free Friday${M.freeFridays === 1 ? "" : "s"} did to my WWF score. Its diet boxes are too broad to see them.</p></div>
+    <div style="--c:var(--gold)"><div class="n" style="color:var(--navy)">${reShare}%</div><p>of my food emissions come from rice and eggs. Meat is ${meatShare}%, and most of that is one plate of mutton a week.</p></div>`;
 
   // ---------- 01 Quiz ----------
   const plate = { "Mutton (once a week)": foodNow.Mutton, "Chicken (once a week)": foodNow.Chicken, "Rice": foodNow.Rice, "Two eggs a day": foodNow.Eggs };
@@ -53,7 +53,7 @@
       a: `Up by ${t(plus5, 2)} t. The calculator charges 0.5 t for every person at home. Bills get shared, but the charge grows faster.` },
   ];
   let answered = 0, correct = 0;
-  $("quizBox").innerHTML = Q.map((x, i) => `<div class="q" id="q${i}"><h4>${esc(x.q)}</h4><div class="opts">${x.opts.map((o) => `<button type="button" data-q="${i}" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div><div class="ans"><span class="big">${esc(x.right)}</span>${esc(x.a)}</div></div>`).join("");
+  $("quizBox").innerHTML = Q.map((x, i) => `<div class="card q" id="q${i}"><div class="qn">Q${i + 1}</div><h4>${esc(x.q)}</h4><div class="opts">${x.opts.map((o) => `<button type="button" data-q="${i}" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div><div class="ans"><span class="big">${esc(x.right)}</span>${esc(x.a)}</div></div>`).join("");
   $("quizBox").addEventListener("click", (ev) => {
     const b = ev.target.closest("button"); if (!b) return;
     const i = +b.dataset.q, box = $("q" + i); if (box.classList.contains("done")) return;
@@ -96,7 +96,7 @@
     [...b.parentElement.children].forEach((x) => x.classList.toggle("on", x === b)); simulate();
   });
   const startEst = startW.total - startW.parts.Food + sum(Object.values(food({ meatDays: 3, mutton: true, eggs: 2, riceMeals: M.riceMeals })));
-  const COLORS = { Food: "var(--accent)", Household: "var(--muted)", Transport: "#d9a400", Energy: "var(--blue)", Office: "#8e6cd8", Other: "var(--line)" };
+  const COLORS = { Food: "var(--gold)", Household: "rgba(228,234,240,.42)", Transport: "var(--ring)", Energy: "var(--pink)", Office: "var(--palegold)", Other: "rgba(228,234,240,.18)" };
   function simulate() {
     const x = { ...START, diet: dietBox(S.meatDays), hh: S.hh, mode: S.mode, units: S.units, screen: S.screen };
     const w = wwf(x);
@@ -113,7 +113,7 @@
     $("simResult").innerHTML = `
       <div class="duo">
         <div><div class="lab">WWF calculator says</div><div class="v">${t(w.total)} t</div><div class="d ${dW < -5 ? "down" : dW > 5 ? "up" : ""}">${signed(dW)} vs my start</div></div>
-        <div><div class="lab">My estimate</div><div class="v" style="color:var(--accent)">${t(est)} t</div><div class="d ${dE < -5 ? "down" : dE > 5 ? "up" : ""}">${signed(dE)} vs my start</div></div>
+        <div><div class="lab">My estimate</div><div class="v e">${t(est)} t</div><div class="d ${dE < -5 ? "down" : dE > 5 ? "up" : ""}">${signed(dE)} vs my start</div></div>
       </div>
       <div class="scale" aria-hidden="true"><div class="track"></div>
         <div class="mk" style="left:${pos(NEPAL)}%"><span>Nepal 2.0</span></div>
@@ -127,7 +127,7 @@
       <div class="stack">${Object.entries(parts).map(([k, v]) => `<i style="width:${(v / est) * 100}%;background:${COLORS[k]}" title="${k}: ${t(v, 2)} t"></i>`).join("")}</div>
       <div class="keys">${Object.entries(parts).map(([k, v]) => `<span style="--c:${COLORS[k]}">${k === "Other" ? "Water and waste" : k} ${t(v, 2)}</span>`).join("")}</div>
       <p class="verdict">${verdict}</p>`;
-    $("simBar").innerHTML = `<span>WWF says<b>${t(w.total)} t</b></span><span>My estimate<b style="color:var(--accent)">${t(est)} t</b></span>`;
+    $("simBar").innerHTML = `<span>WWF says<b>${t(w.total)} t</b></span><span>My estimate<b>${t(est)} t</b></span>`;
   }
   simulate();
 
@@ -137,6 +137,7 @@
   const ln = (a, b, cls = "") => `<div class="ln ${cls}"><span>${a}</span><span>${b}</span></div>`;
   const tripKmWeek = sum(M.trips.map((e) => e.km)) / M.weeks;
   const lines = [
+    `<div class="logo">CO₂</div>`,
     `<div class="c hd">KAUSHALTAR CARBON STORE</div>`,
     `<div class="c">Receipt for one year of me</div>`,
     `<div class="c">at the pace of Days 1–${M.n}</div>`, "<hr>",
@@ -167,6 +168,10 @@
   lines.push(ln("Average person in Nepal", "2.00 t"));
   lines.push(`<div class="ft">Biggest single line: the household charge.<br>Best return available: Wednesday mutton<br>swapped for chicken saves ${kgs(swapSaving)} kg.<br>No refunds on rice.</div><div class="bars"></div>`);
   $("receiptBox").innerHTML = lines.join("");
+  const biggest = [["the household charge", nowW.parts.Household], ["the bus", nowW.parts.Transport], ["rice", foodNow.Rice], ["mutton", foodNow.Mutton]].sort((a, b) => b[1] - a[1]);
+  $("receiptCopy").innerHTML = `<div class="big" style="margin-top:30px">${t(myTotal, 2)} t</div>
+    <p class="muted" style="margin-top:6px">my estimate for a year, against ${t(nowW.total, 2)} t from the WWF calculator</p>
+    <p>The top three lines are ${biggest[0][0]}, ${biggest[1][0]} and ${biggest[2][0]}. Together they make up ${Math.round(((biggest[0][1] + biggest[1][1] + biggest[2][1]) / myTotal) * 100)}% of the bill. My meat-free Fridays and switching off take only ${kgs(fridaySaving + switchSaving)} kg off it, and plastic bags are not on the bill at all.</p>`;
 
   // ---------- 04 Blocks ----------
   const tripMin = sum(M.trips.map((e) => e.travel_min));
@@ -180,7 +185,7 @@
   hrs.Home = Math.max(0, 16 - sum(Object.values(hrs)));
   const co2 = { Screens: nowW.parts.Office, Commute: nowW.parts.Transport, Eating: sum(Object.values(foodNow)), Gym: 0,
     Home: nowW.parts.Household + nowW.parts.Energy + nowW.parts.Water + nowW.parts.Waste };
-  const BC = { Screens: "var(--blue)", Commute: "#d9a400", Eating: "var(--accent)", Gym: "#8e6cd8", Home: "var(--muted)" };
+  const BC = { Screens: "var(--ring)", Commute: "var(--gold)", Eating: "var(--red)", Gym: "var(--navy)", Home: "var(--border)" };
   const squares = (obj) => { // largest-remainder rounding to 16 squares
     const tot = sum(Object.values(obj)), raw = Object.entries(obj).map(([k, v]) => [k, (v / tot) * 16]);
     const base = raw.map(([k, v]) => [k, Math.floor(v), v - Math.floor(v)]);
@@ -237,7 +242,7 @@
   }
   function readDay() {
     const e = E.find((z) => z.day === selDay), m = metrics[metric];
-    $("dayRead").innerHTML = e ? `<b>Day ${e.day} · ${e.weekday}, ${fmtDate(e.date)} · ${e[metric]}${m.unit}</b><br>${esc(e.note)}` : "";
+    $("dayRead").innerHTML = e ? `<div class="k">Day ${e.day} · ${e.weekday}, ${fmtDate(e.date)}</div><div class="h">${e[metric]}${m.unit.trim() === "h" ? " hours" : m.unit}</div><p>${esc(e.note)}</p>` : "";
   }
   $("dayChart").addEventListener("click", (ev) => {
     const r = ev.target.closest("rect[data-day]"); if (!r) return;
@@ -298,7 +303,7 @@
     L.forEach(([name, d, note], i) => {
       const y = i * rowH + (narrow ? 18 : 4), bw = Math.max(1.5, (Math.abs(d) / max) * span), x = d < 0 ? mid - bw : mid;
       s += narrow ? `<text x="${lx}" y="${y - 4}" class="lbl">${esc(name)}</text>` : `<text x="${d < 0 ? mid - bw - 8 : mid - 8}" y="${y + 15}" text-anchor="end" class="lbl">${esc(name)}</text>`;
-      s += `<rect x="${x}" y="${y + 3}" width="${bw}" height="16" rx="4" class="${d > 5 ? "bad" : "b"}" style="cursor:default"/>`;
+      s += `<rect x="${x}" y="${y + 3}" width="${bw}" height="16" rx="4" class="${d > 5 ? "bad" : "neg"}"/>`;
       const label = signed(d) + (note && !narrow ? " · " + note : "");
       s += `<text x="${d < 0 ? mid + 8 : x + bw + 8}" y="${y + 15}" class="val">${esc(label)}</text>`;
     });
@@ -324,7 +329,7 @@
   const bagsYear = M.bagDays ? Math.round((M.bags / M.bagDays) * 365) : 0;
   const three = [
     { k: "Meat 3 → 2 days a week", big: `${M.freeFridays}/${M.fridays}`, bigL: "Fridays kept meat-free",
-      vis: `<div class="strip">${strip}</div><div class="keys"><span style="--c:var(--warm)">meat</span><span style="--c:var(--accent)">no meat</span><span style="--c:#8a2be2">Friday slip</span></div>`,
+      vis: `<div class="strip">${strip}</div><div class="keys"><span style="--c:var(--navy)">meat</span><span style="--c:var(--sage)">no meat</span><span style="--c:var(--gold)">Friday slip</span></div>`,
       stat: `${M.meatPerWeek.toFixed(1)} meat days a week, down from 3. Real-world saving: about ${kgs(fridaySaving)} kg CO₂e a year.`,
       w: "Tying it to one weekday.", h: "Eating out: the only slip was a farewell lunch.", s: "Friday chicken was the lightest meat to cut. Mutton is four times heavier." },
     { k: "Switch off unused power", big: M.meters.map((m) => m.v).join(" → ") || "–", bigL: "meter units a week, whole building",
@@ -336,7 +341,7 @@
       stat: `At this pace, about ${bagsYear} bags a year won’t end up at Sisdol landfill or in the Bagmati. The kitchen drawer held 31 when I started.`,
       w: "Keeping the cloth bag inside my office bag.", h: "Shopkeepers bag things before you can say no.", s: "How quickly a drawer fills: 31 bags in a few months." },
   ];
-  $("threeBox").innerHTML = three.map((c) => `<article class="chg"><h3>${c.k}</h3><div class="big">${esc(c.big)}</div><div class="muted small">${esc(c.bigL)}</div>
+  $("threeBox").innerHTML = three.map((c, i) => `<article class="card chg"><div class="ix">CHANGE ${i + 1}</div><h3>${c.k}</h3><div class="big">${esc(c.big)}</div><div class="muted small">${esc(c.bigL)}</div>
     <div class="vis">${c.vis}</div><p class="stat">${esc(c.stat)}</p>
     <dl class="wws"><dt>Worked</dt><dd>${esc(c.w)}</dd><dt>Hard</dt><dd>${esc(c.h)}</dd><dt>Surprise</dt><dd>${esc(c.s)}</dd></dl></article>`).join("");
 
@@ -346,41 +351,42 @@
   const endTotal = fin ? fin.exact ?? fin.total : endW.total / 1000;
   const cats = ["Food", "Household", "Transport", "Energy", "Office", "Waste", "Water"];
   const maxC = Math.max(...cats.map((c) => Math.max(startW.parts[c], endW.parts[c])));
-  $("baBox").innerHTML = `
+  $("baBox").innerHTML = `<div>
     <div class="ba-top">
       <div class="ba-n"><div class="lab">Day 1</div><div class="v">${t(startW.total)} t</div><div class="muted small">entered 17 Nov</div></div>
       <div class="ba-arrow">→</div>
       <div class="ba-n"><div class="lab">Day 30</div><div class="v ${fin ? "" : "proj"}">${endTotal.toFixed(1)} t</div><div class="muted small">${fin ? "same calculator, diary inputs" : `projected from Days 1–${M.n}; final on 16 Dec`}</div></div>
-      <a class="ba-shot" href="${cfg.baseline.screenshot}" target="_blank" rel="noopener"><img src="${cfg.baseline.screenshot}" alt="Day 1 calculator screenshot"><span>Day 1 screenshot</span></a>
     </div>
-    <div class="pairs">${cats.map((c) => `<div class="pair"><span class="lbl">${c}</span>
+    <a class="ba-shot" href="${cfg.baseline.screenshot}" target="_blank" rel="noopener"><img src="${cfg.baseline.screenshot}" alt="Day 1 calculator screenshot"><span>Day 1 screenshot<br>Day 30 screenshot added on 16 Dec</span></a>
+    <p class="aside">The number hardly moves because the calculator only listens to what it asks about. My biggest change, a meat-free Friday, sits inside a “mixed diet” box that doesn’t change. The small shifts you can see are a few more bus kilometres, a little less screen time and a little less electricity.</p></div>
+    <div class="card" style="padding:26px"><h3 class="sm">By category, tonnes CO₂e a year</h3><div class="pairs">${cats.map((c) => `<div class="pair"><span class="lbl">${c}</span>
       <span class="bars"><i class="s" style="width:${(startW.parts[c] / maxC) * 100}%"></i><i class="e" style="width:${(endW.parts[c] / maxC) * 100}%"></i></span>
       <span class="nums">${t(startW.parts[c], 2)} → ${t(endW.parts[c], 2)}</span></div>`).join("")}</div>
-    <div class="keys"><span style="--c:var(--line-strong)">Day 1</span><span style="--c:var(--accent)">${fin ? "Day 30" : "Now"}</span></div>
-    <p class="aside">The number hardly moves because the calculator only listens to what it asks about. My biggest change, a meat-free Friday, sits inside a “mixed diet” box that doesn’t change. The small shifts you can see are a few more bus kilometres, a little less screen time and a little less electricity.</p>`;
+    <div class="keys" style="margin-top:16px"><span style="--c:var(--border)">Day 1</span><span style="--c:var(--navy)">${fin ? "Day 30" : "Now"}</span></div></div>`;
 
   // ---------- Beyond carbon ----------
   const fx = { meatDays: 2, mutton: true, eggs: 2, riceMeals: M.riceMeals };
   const LD = land(fx), WT = water(fx), sL = sum(Object.values(LD)), sW = sum(Object.values(WT));
   const ropani = (m2) => m2 / 508.72;
   const tank = (l) => l / 6000;
-  const FC = { Mutton: "var(--warm)", Rice: "var(--blue)", Eggs: "#d9a400", Chicken: "#e48a6b", "Dal and pulses": "var(--accent)", Vegetables: "#8bc59e" };
-  const stackBar = (obj, total) => `<div class="stack tall">${Object.entries(obj).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<i style="width:${(v / total) * 100}%;background:${FC[k]}" title="${k}: ${Math.round((v / total) * 100)}%"></i>`).join("")}</div>
-    <div class="keys">${Object.entries(obj).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<span style="--c:${FC[k]}">${k} ${Math.round((v / total) * 100)}%</span>`).join("")}</div>`;
+  const RANK = ["var(--navy)", "var(--sage)", "var(--pink)", "#B5BEA4", "#EED3CB", "var(--border)"];
+  const stackBar = (obj, total) => { const es = Object.entries(obj).sort((a, b) => b[1] - a[1]);
+    return `<div class="stack tall">${es.map(([k, v], i) => `<i style="width:${(v / total) * 100}%;background:${RANK[i]}" title="${k}: ${Math.round((v / total) * 100)}%"></i>`).join("")}</div>
+    <div class="keys">${es.map(([k, v], i) => `<span style="--c:${RANK[i]}">${k} ${Math.round((v / total) * 100)}%</span>`).join("")}</div>`; };
   const ropGrid = () => { const tot = ropani(sL), mut = ropani(LD.Mutton), n = Math.ceil(tot);
     return `<div class="rop">${Array.from({ length: n }, (_, i) => { const fill = Math.max(0, Math.min(1, mut - i)), rest = Math.max(0, Math.min(1, tot - i)) - fill;
       return `<i><b style="width:${fill * 100}%"></b><u style="left:${fill * 100}%;width:${rest * 100}%"></u></i>`; }).join("")}</div>`; };
   const tanks = Math.round(tank(sW)), riceTanks = Math.round(tank(WT.Rice));
   $("beyondBox").innerHTML = `
-    <article class="eco"><p class="tagline">Connection 1 · Land</p><h3>One plate of mutton a week takes ${Math.round((LD.Mutton / sL) * 100)}% of the farmland behind my food.</h3>
+    <article class="card eco"><p class="tagline">Connection 1 · Land</p><h3>One plate of mutton a week takes ${Math.round((LD.Mutton / sL) * 100)}% of the farmland behind my food.</h3>
       <div class="big">${ropani(LD.Mutton).toFixed(1)} ropani</div><div class="muted small">of land a year for Wednesday mutton, out of ${ropani(sL).toFixed(1)} ropani for everything I eat</div>
-      ${ropGrid()}<div class="keys"><span style="--c:var(--warm)">mutton</span><span style="--c:var(--line-strong)">everything else</span><span>1 square = 1 ropani</span></div>
+      ${ropGrid()}<div class="keys"><span style="--c:var(--navy)">mutton</span><span style="--c:var(--sage)">everything else</span><span>1 square = 1 ropani</span></div>
       ${stackBar(LD, sL)}
       <p>Sheep and goats need wide grazing land and feed crops. Swapping that one weekly plate for chicken would free about ${ropani(LD.Mutton - LD.Mutton * (12.22 / 369.81)).toFixed(1)} ropani a year, more than every other change on my plate put together.</p></article>
-    <article class="eco"><p class="tagline">Connection 2 · Water</p><h3>Rice is ${Math.round((WT.Rice / sW) * 100)}% of the fresh water behind my food.</h3>
+    <article class="card eco"><p class="tagline">Connection 2 · Water</p><h3>Rice is ${Math.round((WT.Rice / sW) * 100)}% of the fresh water behind my food.</h3>
       <div class="big">${Math.round(WT.Rice / 1000).toLocaleString("en-US")},000 L</div><div class="muted small">a year for my rice, about ${riceTanks} water tankers</div>
       <div class="tanks">${Array.from({ length: tanks }, (_, i) => `<i class="${i < riceTanks ? "r" : ""}"></i>`).join("")}</div>
-      <div class="keys"><span style="--c:var(--blue)">rice</span><span style="--c:var(--line-strong)">everything else</span><span>1 tanker = 6,000 L</span></div>
+      <div class="keys"><span style="--c:var(--navy)">rice</span><span style="--c:var(--sage)">everything else</span><span>1 tanker = 6,000 L</span></div>
       ${stackBar(WT, sW)}
       <p>Paddy fields are flooded, so rice is thirsty. At home we also buy a tanker every month, pumped from groundwater the valley is already short of. Saving water at home and a little less rice would ease both.</p></article>`;
 
@@ -393,5 +399,5 @@
     ["Step 4 · Calculate again and reflect", "Day 30 result with the same assumptions; land and water as two links to the wider ecological footprint.", "#ba", !!fin],
     ["Step 5 · Reflection, 500–700 words", "Covers all five points: results, changes, discoveries, two ecological links and one habit to keep.", "#learned", true],
   ];
-  $("briefList").innerHTML = brief.map(([h, p, href, done]) => `<li><a href="${href}"><div><b>${h}</b><span>${esc(p)}</span></div>${ok(done)}</a></li>`).join("");
+  $("briefList").innerHTML = brief.map(([h, p, href, done]) => `<li><a href="${href}"><b>${h}</b><span class="p">${esc(p)}</span>${ok(done)}</a></li>`).join("");
 })();
