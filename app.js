@@ -47,7 +47,7 @@
     const cls = e ? (e.meat ? "m" : "d") : d === todayNPT ? "t" : "";
     return `<i class="${cls}" style="animation-delay:${200 + i * 28}ms" title="Day ${i + 1}${e ? (e.meat ? ": meat day" : ": logged") : ""}"></i>`;
   }).join("");
-  $("progText").innerHTML = `This is a case study: the diary entries are simulated, written to follow one person’s routine. <a href="#method">How it works</a>`;
+
 
   // One tooltip for every chart: hover on desktop, tap on phones.
   const tip = $("tip");
