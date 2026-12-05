@@ -1,4 +1,8 @@
 // Page shell: progress, diary (calendar + cards), reflection, footer.
+// Always open at the top (browsers otherwise restore the old scroll position after the charts load).
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+if (!location.hash) window.scrollTo(0, 0);
+
 (async function () {
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
