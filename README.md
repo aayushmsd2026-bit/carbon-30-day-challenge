@@ -34,11 +34,11 @@ No paid APIs and no secrets. It uses only the built-in `GITHUB_TOKEN`.
 3. **Let workflows push.** Go to **Settings → Actions → General → Workflow permissions**, choose **Read and write permissions** and click **Save**.
 4. **Turn on GitHub Pages.** Go to **Settings → Pages → Build and deployment**. Set Source to **Deploy from a branch** and Branch to **main**, folder **/ (root)**. Click **Save**. After 1–2 minutes the site is at `https://<you>.github.io/carbon-30-day-challenge/`.
 5. **Check Issues is on.** In **Settings → General → Features**, keep **Issues** ticked.
-6. **Test the reminder.** Go to **Actions → Daily reminder (9 PM Nepal) → Run workflow**. A reminder issue with a link should appear.
+6. **Test the nightly job.** Go to **Actions → Daily entry (9 PM Nepal) → Run workflow**. It adds today's entry if it is missing.
 
 ## Daily use
 
-- On the site, tap **Log today**. Or open the 9 PM reminder issue and tap its link.
+- Entries are added automatically at 9 PM. To replace a day by hand, tap **Log today** (or a day in the calendar) and submit the form.
 - The form opens pre-filled. Fix anything that was different, write 3–5 sentences, tick the box and click **Submit new issue**.
 - Within about a minute the bot saves it, closes the issue and the site updates.
 - **To fix an entry:** edit the closed issue. The bot saves the new version.
