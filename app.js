@@ -49,6 +49,32 @@
   }).join("");
   $("progText").innerHTML = `This is a case study: the diary entries are simulated, written to follow one person’s routine. <a href="#method">How it works</a>`;
 
+  // One tooltip for every chart: hover on desktop, tap on phones.
+  const tip = $("tip");
+  const tipify = (root) => {
+    root.querySelectorAll("title").forEach((t) => { const p = t.parentNode; if (p && p.setAttribute) { p.setAttribute("data-tip", t.textContent); t.remove(); } });
+    root.querySelectorAll("main [title], #top [title]").forEach((n) => { n.setAttribute("data-tip", n.getAttribute("title")); n.removeAttribute("title"); });
+  };
+  new MutationObserver(() => tipify(document)).observe(document.querySelector("main"), { childList: true, subtree: true });
+  let tipTimer;
+  const showTip = (x, y, text) => {
+    tip.textContent = text; tip.style.opacity = 1;
+    const w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = Math.max(8, Math.min(x - w / 2, innerWidth - w - 8)) + "px";
+    tip.style.top = (y - h - 14 < 8 ? y + 18 : y - h - 14) + "px";
+  };
+  document.addEventListener("mousemove", (ev) => {
+    const t = ev.target.closest && ev.target.closest("[data-tip]");
+    if (t) showTip(ev.clientX, ev.clientY, t.getAttribute("data-tip")); else tip.style.opacity = 0;
+  });
+  document.addEventListener("click", (ev) => {
+    const t = ev.target.closest && ev.target.closest("[data-tip]");
+    if (!t) return;
+    showTip(ev.clientX, ev.clientY, t.getAttribute("data-tip"));
+    clearTimeout(tipTimer); tipTimer = setTimeout(() => { tip.style.opacity = 0; }, 2500);
+  });
+  addEventListener("scroll", () => { tip.style.opacity = 0; }, { passive: true });
+
   // Scroll reveal + active menu link
   const io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }), { threshold: 0.12 });
   document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
@@ -148,6 +174,6 @@
       s.p.map((p) => `<p>${esc(p.replace("{final_sentence}", finalSentence).replace("{food_line}", foodLine).replace("{land_line}", landLine).replace("{water_line}", waterLine))}</p>`).join("")).join("");
   }
 
-  $("foot").innerHTML = `A case study by ${esc(cfg.name)} for EDSD 512, Kathmandu University. Diary entries are simulated. ` +
-    `Data: WWF India Carbon Footprint Calculator; Poore &amp; Nemecek (2018) via Our World in Data. Colours: KU presentation palette.`;
+  $("foot").innerHTML = `${esc(cfg.name)} · EDSD 512, Kathmandu University. ` +
+    `Data: WWF India Carbon Footprint Calculator; Poore &amp; Nemecek (2018) via Our World in Data.`;
 })();

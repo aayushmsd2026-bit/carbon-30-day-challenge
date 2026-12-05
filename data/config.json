@@ -98,7 +98,7 @@
     "Saturday": {
       "workday": false,
       "meat": "No",
-      "gym_type": "Cardio and mobility",
+      "gym_type": "Full body",
       "gym_min": 45,
       "screen_hours": 5
     }

@@ -112,8 +112,8 @@
     if (S.mode !== "bus") verdict += ` The ${S.mode} adds ${t(w.parts.Transport - wwf({ ...x, mode: "bus" }).parts.Transport, 2)} t a year compared with the bus.`;
     $("simResult").innerHTML = `
       <div class="duo">
-        <div><div class="lab">WWF calculator says</div><div class="v">${t(w.total)} t</div><div class="d ${dW < -5 ? "down" : dW > 5 ? "up" : ""}">${signed(dW)} vs my start</div></div>
-        <div><div class="lab">My estimate</div><div class="v e">${t(est)} t</div><div class="d ${dE < -5 ? "down" : dE > 5 ? "up" : ""}">${signed(dE)} vs my start</div></div>
+        <div><div class="lab">WWF calculator</div><div class="v">${t(w.total)} t</div><div class="d ${dW < -5 ? "down" : dW > 5 ? "up" : ""}">${signed(dW)} vs my start</div></div>
+        <div><div class="lab">My own estimate</div><div class="v e">${t(est)} t</div><div class="d ${dE < -5 ? "down" : dE > 5 ? "up" : ""}">${signed(dE)} vs my start</div></div>
       </div>
       <div class="scale" aria-hidden="true"><div class="track"></div>
         <div class="mk" style="left:${pos(NEPAL)}%"><span>Nepal 2.0</span></div>
@@ -185,19 +185,18 @@
   hrs.Home = Math.max(0, 16 - sum(Object.values(hrs)));
   const co2 = { Screens: nowW.parts.Office, Commute: nowW.parts.Transport, Eating: sum(Object.values(foodNow)), Gym: 0,
     Home: nowW.parts.Household + nowW.parts.Energy + nowW.parts.Water + nowW.parts.Waste };
-  const BC = { Screens: "var(--ring)", Commute: "var(--gold)", Eating: "var(--red)", Gym: "var(--navy)", Home: "var(--border)" };
-  const squares = (obj) => { // largest-remainder rounding to 16 squares
-    const tot = sum(Object.values(obj)), raw = Object.entries(obj).map(([k, v]) => [k, (v / tot) * 16]);
-    const base = raw.map(([k, v]) => [k, Math.floor(v), v - Math.floor(v)]);
-    let left = 16 - sum(base.map((b) => b[1]));
-    [...base].sort((a, b) => b[2] - a[2]).forEach((b) => { if (left > 0) { b[1]++; left--; } });
-    return base.map(([k, c]) => [k, c]);
-  };
-  const row = (label, obj) => { let i = 0; return `<div class="brow"><span class="t">${label}</span>${squares(obj).map(([k, c]) => Array.from({ length: c }, () => `<i style="--c:${BC[k]};transition-delay:${(i++) * 35}ms" title="${k}"></i>`).join("")).join("")}</div>`; };
-  $("blocks").innerHTML = row("Time", hrs) + row("Carbon", co2) +
-    `<div class="bkeys">${Object.keys(BC).map((k) => `<span style="--c:${BC[k]}">${k}</span>`).join("")}</div>`;
-  const sq = (obj, k) => Object.fromEntries(squares(obj))[k];
-  $("blocksNote").textContent = `Screens fill ${sq(hrs, "Screens")} of my 16 time squares and ${sq(co2, "Screens")} of the carbon ones. Eating fills ${sq(hrs, "Eating")} time square${sq(hrs, "Eating") === 1 ? "" : "s"} and ${sq(co2, "Eating")} carbon squares. The gym is an hour a day of my life and nothing in my footprint.`;
+  const BC = { Screens: "var(--ring)", Commute: "var(--gold)", Eating: "var(--red)", Gym: "var(--navy)", Home: "var(--stone)" };
+  const NAME = { Screens: "Screens (work and phone)", Commute: "Travel", Eating: "Eating", Gym: "Gym", Home: "Rest of the day at home" };
+  const WHY = { Screens: "laptop, phone and paper", Commute: "the bus and trips", Eating: "the food itself", Gym: "the calculator counts nothing", Home: "electricity, gas, water, waste and the household charge" };
+  const totH = sum(Object.values(hrs)), totC = sum(Object.values(co2));
+  const pct = (v, tot) => Math.round((v / tot) * 100);
+  $("blocks").innerHTML = `<div class="tv-head"><span></span><span>Share of my waking day <small>(16 hours)</small></span><span>Share of my carbon <small>(a year)</small></span></div>` +
+    Object.keys(hrs).map((k) => `<div class="tv-row">
+      <div class="tv-name"><b>${NAME[k]}</b><small>${hrs[k].toFixed(1)} hours a day</small></div>
+      <div class="tv-bar" data-tip="${NAME[k]}: ${hrs[k].toFixed(1)} of 16 waking hours"><i style="width:${pct(hrs[k], totH)}%;background:var(--ring)"></i><b>${pct(hrs[k], totH)}% of my day</b></div>
+      <div class="tv-bar" data-tip="${NAME[k]}: ${(co2[k] / 1000).toFixed(2)} t CO₂e a year, from ${WHY[k]}"><i style="width:${pct(co2[k], totC)}%;background:var(--red)"></i><b>${pct(co2[k], totC)}% of my carbon</b></div>
+    </div>`).join("");
+  $("blocksNote").innerHTML = `<b>In plain words:</b> screens take ${pct(hrs.Screens, totH)}% of my waking day but cause only ${pct(co2.Screens, totC)}% of my carbon. Eating takes about ${pct(hrs.Eating, totH)}% of my day but causes ${pct(co2.Eating, totC)}%. So the things I spend the most time on are not the things that pollute the most.`;
   new IntersectionObserver((es, o) => es.forEach((e) => { if (e.isIntersecting) { $("blocks").classList.add("in"); o.disconnect(); } }), { threshold: 0.2 }).observe($("blocks"));
 
   // ---------- 05 Day by day ----------
@@ -221,7 +220,7 @@
     let s = `<svg viewBox="0 0 ${w} ${H + 22}" class="svg" role="img" aria-label="${m.label} by day"><line x1="${pad}" x2="${w}" y1="${H}" y2="${H}" class="axis"/>`;
     for (let d = 1; d <= cfg.days; d++) {
       const x = pad + (d - 1) * bw + 1.5, e = E.find((z) => z.day === d);
-      if (e) s += `<rect class="b ${e.weekday === "Saturday" ? "soft" : ""} ${d === selDay ? "sel" : ""}" data-day="${d}" x="${x}" y="${y(e[metric])}" width="${Math.max(1, bw - 3)}" height="${Math.max(1, H - y(e[metric]))}" rx="3"/>`;
+      if (e) s += `<rect class="b ${e.weekday === "Saturday" ? "soft" : ""} ${d === selDay ? "sel" : ""}" data-day="${d}" data-tip="Day ${d}, ${e.weekday}: ${e[metric]}${m.unit}" x="${x}" y="${y(e[metric])}" width="${Math.max(1, bw - 3)}" height="${Math.max(1, H - y(e[metric]))}" rx="3"/>`;
       else s += `<rect x="${x}" y="${H - 3}" width="${Math.max(1, bw - 3)}" height="3" rx="1.5" class="g"/>`;
       if (d === 1 || d % 5 === 0) s += `<text x="${x + bw / 2 - 1.5}" y="${H + 15}" text-anchor="middle" class="tick">${d}</text>`;
     }
@@ -249,12 +248,7 @@
     selDay = +r.dataset.day;
     $("dayChart").querySelectorAll("rect.b").forEach((x) => x.classList.toggle("sel", +x.dataset.day === selDay)); readDay();
   });
-  $("dayChart").addEventListener("mousemove", (ev) => {
-    const r = ev.target.closest("rect[data-day]"); if (!r) return hideTip();
-    const e = E.find((z) => z.day === +r.dataset.day);
-    showTip(ev, `Day ${e.day} · ${e.weekday}: ${e[metric]}${metrics[metric].unit}`);
-  });
-  $("dayChart").addEventListener("mouseleave", hideTip);
+
   drawDays();
   let rw; addEventListener("resize", () => { clearTimeout(rw); rw = setTimeout(drawDays, 150); });
 

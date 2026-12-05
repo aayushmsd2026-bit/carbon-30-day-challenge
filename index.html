@@ -21,6 +21,7 @@
         <a href="#sim">Play</a>
         <a href="#receipt">Receipt</a>
         <a href="#beyond">Beyond carbon</a>
+        <a href="#hours">Time vs carbon</a>
         <a href="#days">Days</a>
         <a href="#learned">Reflection</a>
         <a href="#diary">Diary</a>
@@ -73,7 +74,7 @@
 
     <section id="charts" class="band">
       <div class="wrap reveal">
-        <div class="head"><div><p class="num"></p><h2>The month in charts</h2></div><p class="lede">Every chart is drawn from the diary and the calculator’s own formula, and updates each night. Hover or tap for exact values.</p></div>
+        <div class="head"><div><p class="num"></p><h2>The month in charts</h2></div><p class="lede">Each chart comes from my diary and the WWF calculator, and updates every night. Hover over or tap any bar or point to see its exact value.</p></div>
         <div class="dash">
           <figure class="card chart"><figcaption><h3>Where I stand</h3><p>Tonnes CO₂e per person per year</p></figcaption><div id="ch-stand"></div><p class="cn" id="nt-stand"></p></figure>
           <figure class="card chart"><figcaption><h3>What my 5.8 t is made of</h3><p>WWF calculator, Day 1</p></figcaption><div id="ch-donut"></div><p class="cn" id="nt-donut"></p></figure>
@@ -99,7 +100,7 @@
 
     <section id="sim" class="band band-night">
       <div class="wrap reveal">
-        <div class="head"><div><p class="num"></p><h2>Play with my year</h2></div><p class="lede">Start from my real month, then change things. The left number is what the WWF calculator would say. The gold one is my own estimate, using global food data instead of the calculator’s three diet boxes.</p></div>
+        <div class="head"><div><p class="num"></p><h2>Play with my year</h2></div><p class="lede">Move the sliders to change my habits and watch my yearly carbon change. The white number is what the WWF calculator would say. The gold number is my own estimate, which looks at what I actually eat instead of just “mixed diet”.</p></div>
         <div class="sim">
           <form class="controls" id="controls" onsubmit="return false"></form>
           <div class="result" id="simResult"></div>
@@ -112,7 +113,7 @@
       <div class="wrap reveal receipt-grid">
         <div class="receipt-copy">
           <p class="num"></p><h2>My year as a receipt</h2>
-          <p class="lede" style="margin-top:22px">One year of me at this month’s pace, itemised. Food lines use global averages; everything else uses the WWF calculator’s own factors.</p>
+          <p class="lede" style="margin-top:22px">If my carbon for one year were a shop bill, this is what it would look like. Each line is one part of my life, in kilograms of CO₂e.</p>
           <div id="receiptCopy"></div>
         </div>
         <div class="receipt" id="receiptBox"></div>
@@ -128,7 +129,7 @@
 
     <section id="hours" class="band">
       <div class="wrap reveal">
-        <div class="head"><div><p class="num"></p><h2>A day in hours, a day in carbon</h2></div><p class="lede">Each square is one sixteenth of my waking day. Top row: where my time goes. Bottom row: where my carbon goes.</p></div>
+        <div class="head"><div><p class="num"></p><h2>My time vs my carbon</h2></div><p class="lede">For each part of a normal day: the blue bar is how much of my day it takes, the red bar is how much of my carbon it causes. They don’t match.</p></div>
         <div class="blocks" id="blocks"></div>
         <p class="aside" id="blocksNote"></p>
       </div>
@@ -154,7 +155,7 @@
 
     <section id="levers" class="band band-mist">
       <div class="wrap reveal">
-        <div class="head"><div><p class="num"></p><h2>What actually moves the WWF number</h2></div><p class="lede">One change at a time, everything else as it was on Day 1. Navy lowers the score, red raises it.</p></div>
+        <div class="head"><div><p class="num"></p><h2>What would change my score?</h2></div><p class="lede">If I made just one of these changes, how much would my WWF score move in a year? Navy bars lower it, red bars raise it.</p></div>
         <div class="card chartcard" id="leverChart"></div>
       </div>
     </section>
@@ -208,7 +209,6 @@
             <p><b>Averages.</b> Nepal: about 2 t CO₂e per person in 2024 (Our World in Data). World 4.8 t, India 1.9 t and the 1.5 °C target of 2.3 t are the figures the WWF calculator shows.</p>
             <p><b>Time.</b> 16 waking hours a day, about 1.5 of them eating. Screen time includes office work.</p>
             <p><b>About the diary.</b> This is a case study. The diary entries are simulated: written to follow one person’s routine, not recorded day by day. Days 1–18 were written by hand; from Day 19 a script adds one entry each night at 9 pm Nepal time until Day 30.</p>
-            <p><b>Colours</b> follow the KU presentation palette.</p>
           </div>
         </details>
       </div>

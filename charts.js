@@ -29,13 +29,13 @@
     });
     el.innerHTML = s + "</svg>";
   }
-  function vbars(el, rows, { unit = "", dp = 0, h = 210, ref, refLabel } = {}) {
+  function vbars(el, rows, { unit = "", dp = 0, h = 210, ref, refLabel, tipUnit = unit } = {}) {
     const w = W(el), pad = 8, top = Math.max(...rows.map((r) => r.v), ref || 0) * 1.2, bw = (w - pad * 2) / rows.length;
     const y = (v) => h - 26 - (v / top) * (h - 52);
     let s = `<svg viewBox="0 0 ${w} ${h}" class="svg"><line x1="0" x2="${w}" y1="${h - 26}" y2="${h - 26}" class="axis"/>`;
     rows.forEach((r, i) => {
       const x = pad + i * bw + bw * 0.16, bwi = bw * 0.68;
-      s += `<rect x="${x}" y="${y(r.v)}" width="${bwi}" height="${h - 26 - y(r.v)}" rx="6" style="fill:${r.c}"><title>${esc(r.k)}: ${r.v.toFixed(dp)}${unit}</title></rect>`;
+      s += `<rect x="${x}" y="${y(r.v)}" width="${bwi}" height="${h - 26 - y(r.v)}" rx="6" style="fill:${r.c}"><title>${esc(r.k)}: ${r.v.toFixed(dp)}${tipUnit}</title></rect>`;
       s += `<text x="${x + bwi / 2}" y="${y(r.v) - 7}" text-anchor="middle" class="val strong">${r.v.toFixed(dp)}${unit}</text>`;
       s += `<text x="${x + bwi / 2}" y="${h - 8}" text-anchor="middle" class="tick">${esc(r.k)}</text>`;
     });
@@ -121,15 +121,15 @@
     daily($("ch-screen"), "screen_hours", { unit: " h", color: C.ring, ref: 11, refLabel: "told the calculator: 11 h" });
     daily($("ch-gym"), "gym_min", { unit: " min", color: C.navy, kind: "bars" });
     const fd = Object.entries(foodNow).sort((a, b) => b[1] - a[1]);
-    vbars($("ch-food"), fd.map(([k, v], i) => ({ k: k.replace("Dal and pulses", "Dal").replace("Vegetables", "Veg"), v, c: [C.navy, C.red, C.gold, C.ring, C.pink, C.border][i] })), { unit: "" });
+    vbars($("ch-food"), fd.map(([k, v], i) => ({ k: k.replace("Dal and pulses", "Dal").replace("Vegetables", "Veg"), v, c: [C.navy, C.red, C.gold, C.ring, C.pink, C.border][i] })), { unit: "", tipUnit: " kg CO₂e a year" });
     hbars($("ch-commute"), [
       { k: "Bus (mine)", v: (COMMUTE_KM * 52 * WWF.bus) / 1000, c: C.navy },
       { k: "Petrol scooter", v: (COMMUTE_KM * 52 * WWF.scooter) / 1000, c: C.ring },
       { k: "Petrol car", v: (COMMUTE_KM * 52 * WWF.car) / 1000, c: C.red },
     ], { unit: " t", dp: 2 });
-    vbars($("ch-meat"), [{ k: "Before", v: 3, c: C.border }, ...wk.map((d, i) => ({ k: `Wk ${i + 1}${d.length < 7 ? "*" : ""}`, v: d.filter((e) => e.meat).length, c: i === 0 ? C.pink : C.navy }))], { ref: 2, refLabel: "target", h: 200 });
+    vbars($("ch-meat"), [{ k: "Before", v: 3, c: C.border }, ...wk.map((d, i) => ({ k: `Wk ${i + 1}${d.length < 7 ? "*" : ""}`, v: d.filter((e) => e.meat).length, c: i === 0 ? C.pink : C.navy }))], { ref: 2, refLabel: "target", h: 200, tipUnit: " meat days" });
     daily($("ch-bags"), "bagsCum", { unit: " bags", color: C.sage, rows: bagLine, showAvg: false, h: 180 });
-    vbars($("ch-meter"), M.meters.map((m, i) => ({ k: `Sun, Day ${m.day}`, v: m.v, c: i === 0 ? C.border : C.navy })), { unit: "", h: 200 });
+    vbars($("ch-meter"), M.meters.map((m, i) => ({ k: `Sun, Day ${m.day}`, v: m.v, c: i === 0 ? C.border : C.navy })), { unit: "", h: 200, tipUnit: " units that week" });
     const tr = E.filter((e) => !e.trip && e.travel_min);
     hbars($("ch-time"), [
       { k: "Screens", v: M.screenAvg, c: C.ring },
@@ -144,7 +144,7 @@
   nt("nt-donut", `Food and the fixed household charge make up <b>${Math.round(((startW.parts.Food + startW.parts.Household) / startW.total) * 100)}%</b>.`);
   nt("nt-vs", `Navy: WWF calculator. Gold: my estimate. Only food differs: <b>${(nowW.parts.Food / 1000).toFixed(1)} t</b> vs <b>${(estFood / 1000).toFixed(2)} t</b>.`);
   nt("nt-screen", `Gold dots are Saturdays. I told the calculator 11 h; the diary says <b>${f1(M.screenAvg)} h</b>.`);
-  nt("nt-gym", `<b>${E.filter((e) => e.gym_min > 0).length} of ${M.n}</b> days, ${Math.round(M.gymMin / 60)} hours in total. Gold = Saturday cardio.`);
+  nt("nt-gym", `<b>${E.filter((e) => e.gym_min > 0).length} of ${M.n}</b> days, ${Math.round(M.gymMin / 60)} hours in total. Gold bars are Saturdays.`);
   nt("nt-food", `kg CO₂e a year, global averages. Rice and mutton are neck and neck; chicken is small.`);
   nt("nt-commute", `A car would add <b>${((COMMUTE_KM * 52 * (WWF.car - WWF.bus)) / 1000).toFixed(2)} t</b> a year. The calculator rates a scooter slightly cleaner than the bus.`);
   nt("nt-meat", `Week 1 had the Friday slip. Since then: <b>two meat days a week</b>. * = week still running.`);
