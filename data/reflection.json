@@ -1,38 +1,38 @@
 {
   "sections": [
     {
-      "h": "Where I started, and where I ended",
+      "h": "1. Where I started, and where I ended",
       "p": [
         "My first result on the WWF India calculator was 5.8 tonnes of CO₂e a year. That is almost three times the average person in Nepal, which surprised me. I don’t own a vehicle and I didn’t fly last year. Food (2.5 t) and a fixed household amount (2.0 t) made up most of it. {final_sentence}"
       ]
     },
     {
-      "h": "What I changed",
+      "h": "2. What I changed",
       "p": [
-        "I picked two changes I could actually keep. The first was no meat on Fridays. Before this, we ate meat three days a week: mutton on Wednesday, chicken on Thursday and Friday. The second was switching off what we don’t use: lights, chargers, and the TV and router at night.",
-        "I tied the meat rule to a day on purpose. “Eat less meat” is easy to forget on a tired evening. “Not on Friday” is hard to forget. I still failed the first Friday, at a colleague’s farewell lunch, because I didn’t think about the menu until the plate was in front of me. The power rule needed my family. My mother is at home all day, my father works at Patan Dhoka and my brother is a student. I read our meter every Sunday."
+        "I picked three changes I could actually keep. No meat on Fridays: before this we ate meat three days a week, mutton on Wednesday and chicken on Thursday and Friday. Switching off what we don’t use: lights, chargers, and the TV and router at night. And from Day 8, saying no to plastic bags with a cloth bag that lives in my office bag.",
+        "I tied the meat rule to a day on purpose. “Eat less meat” is easy to forget on a tired evening; “not on Friday” is not. I still failed the first Friday at a colleague’s farewell lunch. The power rule needed my family: my mother is at home all day, my father works at Patan Dhoka and my brother is a student. I read our meter every Sunday and counted every bag I refused."
       ]
     },
     {
-      "h": "What I found out",
+      "h": "3. What I found out",
       "p": [
         "The calculator could not see my main change. It offers only three diet choices, and two meat days a week is still “mixed”. A third fewer meat days counted as zero.",
         "Switching things off was real but tiny. Our meter went from 47 units a week to about 44. For my share, that is roughly 16 kg of CO₂e a year. Most of our electricity goes on my mother’s induction cooking, not on lights.",
-        "The biggest surprise came from outside the calculator. I estimated my food using global averages from a large study of food emissions (Poore and Nemecek, 2018). {food_line} Within meat, mutton is about four times worse than chicken per kilogram. Swapping Wednesday’s mutton for chicken would save about three times what my Fridays saved.",
-        "Some parts I could not touch at all. Two tonnes of my score is a fixed charge for living in a family of four, and if a fifth person joined us my score would go up. The bus is my best habit, and I never chose it for the climate. Commuting by petrol car instead would add about 0.7 t a year."
+        "The biggest surprise came from outside the calculator. I estimated my food with global averages from a large study of food emissions (Poore and Nemecek, 2018). {food_line} Mutton is about four times worse than chicken per kilogram, so swapping Wednesday’s mutton for chicken would save about three times what my Fridays saved.",
+        "Some parts I could not touch at all. Two tonnes of my score is a fixed charge for living in a family of four. The bus is my best habit, and I never chose it for the climate; commuting by car would add about 0.7 t a year."
       ]
     },
     {
-      "h": "Beyond carbon",
+      "h": "4. Beyond carbon",
       "p": [
-        "Food is my first link to a wider ecological footprint. Eggs and meat need animal feed, and feed needs farmland. Eating less meat, and less mutton in particular, also eases pressure on land and forests.",
-        "Water is the second. We buy a tanker of water every month on top of the KUKL supply. Tankers in the valley pump groundwater, and the water table is already falling. The calculator gives my water almost zero carbon, but the pressure on the aquifer is real. Using less water and collecting rainwater would do more here than any switch I flipped."
+        "Land: {land_line} Eating less mutton would free far more land than any other change on my plate.",
+        "Water: {water_line} Our family also buys a tanker of water every month, and tankers in the valley pump groundwater that is already falling. Eating a little less rice and wasting less water at home would ease both."
       ]
     },
     {
-      "h": "What I’ll keep",
+      "h": "5. What I’ll keep",
       "p": [
-        "Meat-free Fridays. By the third week nobody at home asked about it any more, and Friday dinners got more interesting: rajma, egg curry, paneer, dhido. My next step is harder. I want to ask my father to swap Wednesday’s mutton for chicken."
+        "Meat-free Fridays. By the third week nobody at home asked about it any more, and Friday dinners got more interesting: rajma, egg curry, paneer, dhido. The cloth bag stays too. My next step is harder: asking my father to swap Wednesday’s mutton for chicken."
       ]
     }
   ]

@@ -1,6 +1,6 @@
 {
   "title": "My Carbon Footprint: 30-Day Challenge",
-  "course": "Simulated case study · based on the EDSD 512 30-day challenge brief",
+  "course": "EDSD 512: Fundamentals of Sustainable Development",
   "name": "Aayush Subedi",
   "start_date": "2026-11-17",
   "days": 30,
@@ -20,12 +20,20 @@
     {
       "id": "meat",
       "title": "Meat 3 days → 2 days a week",
-      "detail": "Keep meat on Wednesday and Thursday. Friday becomes a meat-free day."
+      "detail": "Mutton on Wednesday and chicken on Thursday stay. Friday becomes meat-free.",
+      "from_day": 1
     },
     {
       "id": "power",
       "title": "Switch off unused power",
-      "detail": "Lights off when leaving a room, chargers unplugged after use, TV and Wi-Fi off at night. Family asked to join in."
+      "detail": "Lights off when leaving a room, chargers unplugged after use, TV and router off at night. The family joins in.",
+      "from_day": 1
+    },
+    {
+      "id": "plastic",
+      "title": "Say no to plastic bags",
+      "detail": "A cloth bag lives in my office bag. Every bag refused is counted.",
+      "from_day": 8
     }
   ],
   "baseline": {

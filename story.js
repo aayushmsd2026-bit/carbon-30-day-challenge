@@ -6,7 +6,7 @@
   const [cfg, E] = await Promise.all([load("data/config.json"), load("data/entries.json").catch(() => [])]);
   if (!E.length) return;
 
-  const { WWF, FOOD, COMMUTE_KM, START, wwf, food, dietBox, measure, sum, avg } = Model;
+  const { WWF, FOOD, COMMUTE_KM, START, wwf, food, land, water, dietBox, measure, sum, avg } = Model;
   const M = measure(E);
   const t = (kg, d = 1) => (kg / 1000).toFixed(d);
   const kgs = (kg) => Math.round(kg).toLocaleString("en-US");
@@ -35,7 +35,7 @@
   const meatShare = Math.round(((foodNow.Mutton + foodNow.Chicken) / fn) * 100);
   $("trio").innerHTML = `
     <div><div class="n bad">${t(startW.total)} t</div><p>My starting footprint: ${(startW.total / NEPAL).toFixed(1)} times the average person in Nepal.</p></div>
-    <div><div class="n">0.00 t</div><p>What ${M.freeFridays} meat-free Friday${M.freeFridays === 1 ? "" : "s"} did to my WWF score. The calculator can’t see them.</p></div>
+    <div><div class="n">0.00 t</div><p>What ${M.freeFridays} meat-free Friday${M.freeFridays === 1 ? "" : "s"} did to my WWF score. Its diet boxes are too broad to see them.</p></div>
     <div><div class="n good">${reShare}%</div><p>of my food emissions come from rice and eggs. Meat is ${meatShare}%, and most of that is one plate of mutton a week.</p></div>`;
 
   // ---------- 01 Quiz ----------
@@ -306,4 +306,92 @@
   }
   drawLevers();
   addEventListener("resize", () => setTimeout(drawLevers, 160));
+
+  // ---------- Three changes, scored ----------
+  const spark = (pts, { w = 260, h = 60, cls = "" } = {}) => {
+    if (pts.length < 2) return `<svg viewBox="0 0 ${w} ${h}" class="svg"></svg>`;
+    const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
+    const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(0, ...ys), y1 = Math.max(...ys) || 1;
+    const X = (x) => 6 + ((x - x0) / (x1 - x0 || 1)) * (w - 12), Y = (y) => h - 8 - ((y - y0) / (y1 - y0 || 1)) * (h - 20);
+    const d = pts.map((p, i) => `${i ? "L" : "M"}${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join("");
+    const last = pts[pts.length - 1];
+    return `<svg viewBox="0 0 ${w} ${h}" class="svg spark ${cls}"><path d="${d}"/><circle cx="${X(last[0])}" cy="${Y(last[1])}" r="3.5"/>` +
+      pts.map((p) => `<text x="${X(p[0])}" y="${Y(p[1]) - 7}" text-anchor="middle" class="val">${cls === "meter" ? p[1] : ""}</text>`).join("") + `</svg>`;
+  };
+  const strip = E.map((e) => `<i class="${e.meat ? (e.weekday === "Friday" ? "slip" : "m") : "v"}" title="Day ${e.day} (${e.weekday}): ${e.meat ? esc(e.meat_detail) : "no meat"}"></i>`).join("") +
+    Array.from({ length: cfg.days - E.length }, () => `<i class="u"></i>`).join("");
+  let cum = 0; const bagPts = E.filter((e) => e.plastic != null).map((e) => [e.day, (cum += e.plastic)]);
+  const bagsYear = M.bagDays ? Math.round((M.bags / M.bagDays) * 365) : 0;
+  const three = [
+    { k: "Meat 3 → 2 days a week", big: `${M.freeFridays}/${M.fridays}`, bigL: "Fridays kept meat-free",
+      vis: `<div class="strip">${strip}</div><div class="keys"><span style="--c:var(--warm)">meat</span><span style="--c:var(--accent)">no meat</span><span style="--c:#8a2be2">Friday slip</span></div>`,
+      stat: `${M.meatPerWeek.toFixed(1)} meat days a week, down from 3. Real-world saving: about ${kgs(fridaySaving)} kg CO₂e a year.`,
+      w: "Tying it to one weekday.", h: "Eating out: the only slip was a farewell lunch.", s: "Friday chicken was the lightest meat to cut. Mutton is four times heavier." },
+    { k: "Switch off unused power", big: M.meters.map((m) => m.v).join(" → ") || "–", bigL: "meter units a week, whole building",
+      vis: spark(M.meters.map((m) => [m.day, m.v]), { cls: "meter" }),
+      stat: `About ${Math.round(M.shareUnits)} fewer units a month for my family’s share: roughly ${kgs(switchSaving)} kg CO₂e a year.`,
+      w: "Router off at 11 pm became automatic within a week.", h: "Trip days: nobody at home to switch anything off.", s: "My mother’s induction cooking, not the lights, drives our meter." },
+    { k: "Say no to plastic bags", big: M.bags, bigL: `bags refused since Day 8`,
+      vis: spark(bagPts, { cls: "bags" }),
+      stat: `At this pace, about ${bagsYear} bags a year won’t end up at Sisdol landfill or in the Bagmati. The kitchen drawer held 31 when I started.`,
+      w: "Keeping the cloth bag inside my office bag.", h: "Shopkeepers bag things before you can say no.", s: "How quickly a drawer fills: 31 bags in a few months." },
+  ];
+  $("threeBox").innerHTML = three.map((c) => `<article class="chg"><h3>${c.k}</h3><div class="big">${esc(c.big)}</div><div class="muted small">${esc(c.bigL)}</div>
+    <div class="vis">${c.vis}</div><p class="stat">${esc(c.stat)}</p>
+    <dl class="wws"><dt>Worked</dt><dd>${esc(c.w)}</dd><dt>Hard</dt><dd>${esc(c.h)}</dd><dt>Surprise</dt><dd>${esc(c.s)}</dd></dl></article>`).join("");
+
+  // ---------- Before and after ----------
+  const fin = cfg.final;
+  const endW = nowW;
+  const endTotal = fin ? fin.exact ?? fin.total : endW.total / 1000;
+  const cats = ["Food", "Household", "Transport", "Energy", "Office", "Waste", "Water"];
+  const maxC = Math.max(...cats.map((c) => Math.max(startW.parts[c], endW.parts[c])));
+  $("baBox").innerHTML = `
+    <div class="ba-top">
+      <div class="ba-n"><div class="lab">Day 1</div><div class="v">${t(startW.total)} t</div><div class="muted small">entered 17 Nov</div></div>
+      <div class="ba-arrow">→</div>
+      <div class="ba-n"><div class="lab">Day 30</div><div class="v ${fin ? "" : "proj"}">${endTotal.toFixed(1)} t</div><div class="muted small">${fin ? "same calculator, diary inputs" : `projected from Days 1–${M.n}; final on 16 Dec`}</div></div>
+      <a class="ba-shot" href="${cfg.baseline.screenshot}" target="_blank" rel="noopener"><img src="${cfg.baseline.screenshot}" alt="Day 1 calculator screenshot"><span>Day 1 screenshot</span></a>
+    </div>
+    <div class="pairs">${cats.map((c) => `<div class="pair"><span class="lbl">${c}</span>
+      <span class="bars"><i class="s" style="width:${(startW.parts[c] / maxC) * 100}%"></i><i class="e" style="width:${(endW.parts[c] / maxC) * 100}%"></i></span>
+      <span class="nums">${t(startW.parts[c], 2)} → ${t(endW.parts[c], 2)}</span></div>`).join("")}</div>
+    <div class="keys"><span style="--c:var(--line-strong)">Day 1</span><span style="--c:var(--accent)">${fin ? "Day 30" : "Now"}</span></div>
+    <p class="aside">The number hardly moves because the calculator only listens to what it asks about. My biggest change, a meat-free Friday, sits inside a “mixed diet” box that doesn’t change. The small shifts you can see are a few more bus kilometres, a little less screen time and a little less electricity.</p>`;
+
+  // ---------- Beyond carbon ----------
+  const fx = { meatDays: 2, mutton: true, eggs: 2, riceMeals: M.riceMeals };
+  const LD = land(fx), WT = water(fx), sL = sum(Object.values(LD)), sW = sum(Object.values(WT));
+  const ropani = (m2) => m2 / 508.72;
+  const tank = (l) => l / 6000;
+  const FC = { Mutton: "var(--warm)", Rice: "var(--blue)", Eggs: "#d9a400", Chicken: "#e48a6b", "Dal and pulses": "var(--accent)", Vegetables: "#8bc59e" };
+  const stackBar = (obj, total) => `<div class="stack tall">${Object.entries(obj).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<i style="width:${(v / total) * 100}%;background:${FC[k]}" title="${k}: ${Math.round((v / total) * 100)}%"></i>`).join("")}</div>
+    <div class="keys">${Object.entries(obj).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<span style="--c:${FC[k]}">${k} ${Math.round((v / total) * 100)}%</span>`).join("")}</div>`;
+  const ropGrid = () => { const tot = ropani(sL), mut = ropani(LD.Mutton), n = Math.ceil(tot);
+    return `<div class="rop">${Array.from({ length: n }, (_, i) => { const fill = Math.max(0, Math.min(1, mut - i)), rest = Math.max(0, Math.min(1, tot - i)) - fill;
+      return `<i><b style="width:${fill * 100}%"></b><u style="left:${fill * 100}%;width:${rest * 100}%"></u></i>`; }).join("")}</div>`; };
+  const tanks = Math.round(tank(sW)), riceTanks = Math.round(tank(WT.Rice));
+  $("beyondBox").innerHTML = `
+    <article class="eco"><p class="tagline">Connection 1 · Land</p><h3>One plate of mutton a week takes ${Math.round((LD.Mutton / sL) * 100)}% of the farmland behind my food.</h3>
+      <div class="big">${ropani(LD.Mutton).toFixed(1)} ropani</div><div class="muted small">of land a year for Wednesday mutton, out of ${ropani(sL).toFixed(1)} ropani for everything I eat</div>
+      ${ropGrid()}<div class="keys"><span style="--c:var(--warm)">mutton</span><span style="--c:var(--line-strong)">everything else</span><span>1 square = 1 ropani</span></div>
+      ${stackBar(LD, sL)}
+      <p>Sheep and goats need wide grazing land and feed crops. Swapping that one weekly plate for chicken would free about ${ropani(LD.Mutton - LD.Mutton * (12.22 / 369.81)).toFixed(1)} ropani a year, more than every other change on my plate put together.</p></article>
+    <article class="eco"><p class="tagline">Connection 2 · Water</p><h3>Rice is ${Math.round((WT.Rice / sW) * 100)}% of the fresh water behind my food.</h3>
+      <div class="big">${Math.round(WT.Rice / 1000).toLocaleString("en-US")},000 L</div><div class="muted small">a year for my rice, about ${riceTanks} water tankers</div>
+      <div class="tanks">${Array.from({ length: tanks }, (_, i) => `<i class="${i < riceTanks ? "r" : ""}"></i>`).join("")}</div>
+      <div class="keys"><span style="--c:var(--blue)">rice</span><span style="--c:var(--line-strong)">everything else</span><span>1 tanker = 6,000 L</span></div>
+      ${stackBar(WT, sW)}
+      <p>Paddy fields are flooded, so rice is thirsty. At home we also buy a tanker every month, pumped from groundwater the valley is already short of. Saving water at home and a little less rice would ease both.</p></article>`;
+
+  // ---------- The brief, step by step ----------
+  const ok = (b) => (b ? `<span class="st ok">Done</span>` : `<span class="st wait">Day 30</span>`);
+  const brief = [
+    ["Step 1 · Discover your carbon footprint", "Calculator completed; 5.8 t recorded with a screenshot; biggest parts identified (food and the household charge).", "#ba", true],
+    ["Step 2 · Choose 3–5 changes", "Meat-free Fridays, switching off unused power, and refusing plastic bags.", "#changes", true],
+    ["Step 3 · Put the plan into action for 30 days", `A daily diary with meals, travel, gym, screens, power and plastic: ${M.n} of 30 days so far.`, "#diary", M.n >= cfg.days],
+    ["Step 4 · Calculate again and reflect", "Day 30 result with the same assumptions; land and water as two links to the wider ecological footprint.", "#ba", !!fin],
+    ["Step 5 · Reflection, 500–700 words", "Covers all five points: results, changes, discoveries, two ecological links and one habit to keep.", "#learned", true],
+  ];
+  $("briefList").innerHTML = brief.map(([h, p, href, done]) => `<li><a href="${href}"><div><b>${h}</b><span>${esc(p)}</span></div>${ok(done)}</a></li>`).join("");
 })();

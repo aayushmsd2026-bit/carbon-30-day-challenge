@@ -4,17 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>30 days, one footprint · Aayush Subedi</title>
+  <title>My Carbon Footprint: a 30-day challenge · Aayush Subedi</title>
+  <meta name="description" content="Thirty days, three changes and one carbon footprint: what moved, what didn't, and what the calculator misses.">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <nav class="top">
     <div class="wrap navrow">
-      <a href="#top" class="brand">30 days · one footprint</a>
+      <a href="#top" class="brand">My Carbon Footprint</a>
       <div class="links">
         <a href="#quiz">Guess</a>
+        <a href="#changes">Changes</a>
+        <a href="#ba">Before / after</a>
         <a href="#sim">Play</a>
-        <a href="#receipt">Receipt</a>
+        <a href="#beyond">Beyond carbon</a>
         <a href="#days">Days</a>
         <a href="#learned">Reflection</a>
         <a href="#diary">Diary</a>
@@ -23,13 +26,17 @@
   </nav>
 
   <header id="top" class="wrap mast">
-    <p class="kicker"><span class="pill">Simulated case study</span> Kaushaltar, Bhaktapur · 17 Nov to 16 Dec 2026</p>
-    <h1>I gave up Friday chicken and unplugged the router for a month. The carbon calculator didn’t notice.</h1>
-    <p class="dek">A 30-day sustainability challenge, logged every day and checked against the WWF India Carbon Footprint Calculator. Here is what moved the number, what didn’t, and what the number misses.</p>
-    <div class="progress">
-      <div class="bar"><i id="progFill"></i></div>
-      <p class="muted" id="progText"></p>
+    <p class="kicker">EDSD 512 · Fundamentals of Sustainable Development · Kaushaltar, Bhaktapur</p>
+    <h1>I gave up Friday chicken, unplugged the router and refused plastic bags for a month. The carbon calculator barely noticed.</h1>
+    <p class="dek">A 30-day sustainability challenge, from 17 November to 16 December 2026, logged every day and checked against the WWF India Carbon Footprint Calculator. Here is what moved the number, what didn’t, and what the number misses.</p>
+    <div class="overview">
+      <div class="ringbox">
+        <svg viewBox="0 0 120 120" class="ring" aria-hidden="true"><circle class="rb" cx="60" cy="60" r="52"/><circle class="rf" id="ringFg" cx="60" cy="60" r="52"/></svg>
+        <div class="ringtxt"><b id="ringDay">–</b><span>of 30 days</span></div>
+      </div>
+      <div class="totals" id="totals"></div>
     </div>
+    <p class="disclose" id="progText"></p>
   </header>
 
   <main>
@@ -38,15 +45,29 @@
     </section>
 
     <section class="wrap" id="quiz">
-      <p class="num">01</p>
+      <p class="num"></p>
       <h2>Guess first</h2>
-      <p class="lede">Four questions I got wrong before this month. Tap an answer.</p>
+      <p class="lede">Four things I got wrong before this month. Tap an answer.</p>
       <div class="quiz" id="quizBox"></div>
       <p class="score muted" id="quizScore"></p>
     </section>
 
+    <section class="wrap" id="changes">
+      <p class="num"></p>
+      <h2>Three changes, scored</h2>
+      <p class="lede">What I tried, how often I managed it, and what each one taught me.</p>
+      <div class="three" id="threeBox"></div>
+    </section>
+
+    <section class="wrap" id="ba">
+      <p class="num"></p>
+      <h2>Before and after</h2>
+      <p class="lede">The same calculator, the same household, Day 1 against Day 30.</p>
+      <div class="ba" id="baBox"></div>
+    </section>
+
     <section class="wrap" id="sim">
-      <p class="num">02</p>
+      <p class="num"></p>
       <h2>Play with my year</h2>
       <p class="lede">Start from my real month, then change things. The left number is what the WWF calculator would say. The right one is my own estimate, using global food data instead of the calculator’s three diet boxes.</p>
       <div class="sim">
@@ -57,14 +78,21 @@
     </section>
 
     <section class="wrap" id="receipt">
-      <p class="num">03</p>
+      <p class="num"></p>
       <h2>My year as a receipt</h2>
       <p class="lede">One year of me at this month’s pace, itemised. Food lines use global averages; everything else uses the WWF calculator’s own factors.</p>
       <div class="receipt-wrap"><div class="receipt" id="receiptBox"></div></div>
     </section>
 
+    <section class="wrap" id="beyond">
+      <p class="num"></p>
+      <h2>Beyond carbon</h2>
+      <p class="lede">My ecological footprint is bigger than my carbon number. Two everyday choices take most of the land and water behind my food, and they are not the same two.</p>
+      <div class="beyond" id="beyondBox"></div>
+    </section>
+
     <section class="wrap" id="hours">
-      <p class="num">04</p>
+      <p class="num"></p>
       <h2>A day in hours, a day in carbon</h2>
       <p class="lede">Each square is one sixteenth of my waking day. Top row: where my time goes. Bottom row: where my carbon goes.</p>
       <div class="blocks" id="blocks"></div>
@@ -72,9 +100,9 @@
     </section>
 
     <section class="wrap" id="days">
-      <p class="num">05</p>
+      <p class="num"></p>
       <h2>Day by day</h2>
-      <p class="lede">Pick a measure. Tap any bar to read that day’s diary line.</p>
+      <p class="lede">Pick a measure. Tap any bar to read that day’s diary note.</p>
       <div class="seg" id="metricSeg"></div>
       <div id="dayChart"></div>
       <div class="dayread" id="dayRead"></div>
@@ -82,38 +110,44 @@
     </section>
 
     <section class="wrap" id="weeks">
-      <p class="num">06</p>
+      <p class="num"></p>
       <h2>Week by week</h2>
-      <p class="lede">Highlighted cells are the best week for that row.</p>
+      <p class="lede">Highlighted cells are the best full week for that row.</p>
       <div class="scroll"><table class="tbl" id="weekTable"></table></div>
     </section>
 
     <section class="wrap" id="levers">
-      <p class="num">07</p>
+      <p class="num"></p>
       <h2>What actually moves the WWF number</h2>
       <p class="lede">One change at a time, everything else as it was on Day 1.</p>
       <div id="leverChart"></div>
     </section>
 
     <section class="wrap" id="learned">
-      <p class="num">08</p>
-      <h2>What I learned</h2>
+      <p class="num"></p>
+      <h2>Reflection</h2>
       <div class="prose" id="reflectionBody"></div>
     </section>
 
+    <section class="wrap" id="brief">
+      <p class="num"></p>
+      <h2>The brief, step by step</h2>
+      <p class="lede">Where each part of the assignment is answered on this page.</p>
+      <ol class="brief" id="briefList"></ol>
+    </section>
+
     <section class="wrap" id="diary">
-      <p class="num">09</p>
+      <p class="num"></p>
       <h2>The diary</h2>
       <div class="split">
         <div>
           <h3 class="sm">Starting point</h3>
           <a id="fpShot" target="_blank" rel="noopener"><img id="fpImg" alt="Screenshot of my first WWF calculator result: 5.8 tonnes CO2e a year"></a>
-          <ul class="plain" id="changes"></ul>
           <ul class="plain muted" id="household"></ul>
         </div>
         <div>
           <h3 class="sm">Calendar</h3>
-          <div class="legend"><span><i class="dot done"></i>Logged</span><span><i class="dot meat"></i>Meat day</span><span><i class="dot today"></i>Today</span><span><i class="dot up"></i>Coming up</span></div>
+          <div class="legend"><span><i class="dot done"></i>Done</span><span><i class="dot meat"></i>Meat day</span><span><i class="dot today"></i>Today</span><span><i class="dot up"></i>Upcoming</span></div>
           <div class="cal" id="cal"></div>
         </div>
       </div>
@@ -124,13 +158,13 @@
     <section class="wrap" id="method">
       <details>
         <summary>Method, sources and caveats</summary>
-        <div class="prose small" id="methodBody">
-          <p><b>The WWF score</b> uses the factors written into the WWF India calculator’s own code: bus 0.1 kg CO₂e per km, petrol scooter 0.09, petrol car 0.21, electricity 0.7 kg per unit, LPG 2.98 kg per kg, 0.5 t for every member of the household, and a flat 1.7 / 2.5 / 3.3 t for vegetarian / mixed / high-meat diets. Home electricity, gas, water and waste are divided by the number of people at home.</p>
-          <p><b>My food estimate</b> uses kg CO₂e per kg of food from Poore &amp; Nemecek (2018), processed by Our World in Data: mutton 39.72, chicken 9.87, eggs 4.67, rice 4.45, pulses 1.79, vegetables 0.53. These are global averages, not Nepali farm data. Portions are my assumptions: 150 g raw meat on a meat day, 55 g per egg, 150 g dry rice per rice meal, 50 g dal per meal, 200 g vegetables a day. Rice meals per day are counted from the diary.</p>
-          <p><b>Electricity.</b> The meter covers the whole building (7 people). My family’s share is 4 of 7. Nepal’s grid is mostly hydropower, so the calculator’s 0.7 kg per unit is far too high for Nepal; I kept it so the numbers match the calculator.</p>
+        <div class="prose small">
+          <p><b>The WWF score</b> uses the factors written into the WWF India calculator’s own code: bus 0.1 kg CO₂e per km, petrol scooter 0.09, petrol car 0.21, electricity 0.7 kg per unit, LPG 2.98 kg per kg, 0.5 t for every member of the household, and a flat 1.7 / 2.5 / 3.3 t for vegetarian / mixed / high-meat diets. Home electricity, gas, water and waste are divided by the number of people at home. The Day 30 figure is the same formula with the inputs the diary measured.</p>
+          <p><b>Food, land and water</b> use per-kilogram figures from Poore &amp; Nemecek (2018), processed by Our World in Data. CO₂e: mutton 39.72, chicken 9.87, eggs 4.67, rice 4.45, pulses 1.79, vegetables 0.53 kg. Land: mutton 369.81, chicken 12.22, eggs 6.27, rice 2.8, pulses 15.57, vegetables 0.38 m². Water: mutton 1,803, chicken 660, eggs 578, rice 2,248, pulses 436, vegetables 103 litres. These are global averages, not Nepali farm data. Portions are my assumptions: 150 g raw meat on a meat day, 55 g per egg, 150 g dry rice per rice meal, 50 g dal twice a day, 200 g vegetables a day. Rice meals per day are counted from the diary. 1 ropani = 508.72 m². A water tanker is taken as 6,000 litres.</p>
+          <p><b>Electricity.</b> The meter covers the whole building (7 people); my family’s share is 4 of 7. Nepal’s grid is mostly hydropower, so 0.7 kg per unit is far too high for Nepal; I kept it so the numbers match the calculator.</p>
           <p><b>Averages.</b> Nepal: about 2 t CO₂e per person in 2024 (Our World in Data). World 4.8 t, India 1.9 t and the 1.5 °C target of 2.3 t are the figures the WWF calculator shows.</p>
-          <p><b>Time.</b> 16 waking hours a day; about 1.5 hours a day eating. Screen time includes office work.</p>
-          <p><b>About this site.</b> This is a simulated case study. The diary entries are an emulation of the persona, not a real record. Days 1–18 were written by hand; from Day 19 a script adds one entry each night until Day 30.</p>
+          <p><b>Time.</b> 16 waking hours a day, about 1.5 of them eating. Screen time includes office work.</p>
+          <p><b>About the diary.</b> This is a case study. The diary entries are simulated: written to follow one person’s routine, not recorded day by day. Days 1–18 were written by hand; from Day 19 a script adds one entry each night at 9 pm Nepal time until Day 30.</p>
         </div>
       </details>
     </section>

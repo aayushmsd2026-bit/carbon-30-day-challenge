@@ -19,7 +19,9 @@
     "note": "Day one. Told the family at dinner that Fridays will be meat-free and that I'll be the house's light police. Mum laughed and said she already switches everything off; it's my brother and me who leave chargers in. Fair point. The bus took 50 minutes each way because of the Koteshwor jam.",
     "logged_on": "2026-11-17",
     "issue": 0,
-    "simulated": true
+    "simulated": true,
+    "plastic": null,
+    "plastic_note": "Not started yet (began Day 8)"
   },
   {
     "date": "2026-11-18",
@@ -41,7 +43,9 @@
     "note": "Mutton day. Read that sheep and goat meat has several times the footprint of chicken per kg. So the meat I'm keeping is the worst one, and the one I'm cutting on Friday is the lightest. Interesting trade-off I hadn't thought about.",
     "logged_on": "2026-11-18",
     "issue": 0,
-    "simulated": true
+    "simulated": true,
+    "plastic": null,
+    "plastic_note": "Not started yet (began Day 8)"
   },
   {
     "date": "2026-11-19",
@@ -63,7 +67,9 @@
     "note": "Did a proper walk-around tonight: three phone chargers and the router were on all night, plus the TV on standby. Small things, but nobody thinks about them. I'll write down the electricity meter reading every Sunday to see if any of this shows up.",
     "logged_on": "2026-11-19",
     "issue": 0,
-    "simulated": true
+    "simulated": true,
+    "plastic": null,
+    "plastic_note": "Not started yet (began Day 8)"
   },
   {
     "date": "2026-11-20",
@@ -85,7 +91,9 @@
     "note": "Failed the first Friday. A colleague's farewell lunch had chicken choila and I ate it without thinking. Lesson: the hard part is not home food, it's eating outside where I don't choose the menu. Next week I'll check before office events.",
     "logged_on": "2026-11-20",
     "issue": 0,
-    "simulated": true
+    "simulated": true,
+    "plastic": null,
+    "plastic_note": "Not started yet (began Day 8)"
   },
   {
     "date": "2026-11-21",
@@ -107,7 +115,9 @@
     "note": "Trip to Nagarkot with friends by bus and a shared jeep for the last stretch. One day out was 34 km, more than a full office day of commuting. Chargers at home stayed on all day because nobody was home to switch them off.",
     "logged_on": "2026-11-21",
     "issue": 0,
-    "simulated": true
+    "simulated": true,
+    "plastic": null,
+    "plastic_note": "Not started yet (began Day 8)"
   },
   {
     "date": "2026-11-22",
@@ -129,7 +139,9 @@
     "note": "First meter reading: 47 units for the whole house this week. I have no 'before' number, which is a mistake. Mum uses the induction a lot during the day, so cooking is probably our biggest electricity use, not lights.",
     "logged_on": "2026-11-22",
     "issue": 0,
-    "simulated": true
+    "simulated": true,
+    "plastic": null,
+    "plastic_note": "Not started yet (began Day 8)"
   },
   {
     "date": "2026-11-23",
@@ -151,7 +163,9 @@
     "note": "Quiet Monday. The bus was so packed I stood all the way to Babarmahal. Public transport is my lowest-carbon habit but also the least comfortable, so I understand why people buy bikes.",
     "logged_on": "2026-11-23",
     "issue": 0,
-    "simulated": true
+    "simulated": true,
+    "plastic": null,
+    "plastic_note": "Not started yet (began Day 8)"
   },
   {
     "date": "2026-11-24",
@@ -170,10 +184,12 @@
     "screen_hours": 10.5,
     "power": "- Lights and chargers off before bed",
     "progress": "No meat today",
-    "note": "Asked Dad how he gets to Patan Dhoka. Bus too, but he says it'll be a scooter soon because the route is slow. If he buys one, our household transport goes up even if mine doesn't. Personal footprints don't capture family decisions.",
+    "note": "Asked Dad how he gets to Patan Dhoka. Bus too, but he says it’ll be a scooter soon because the route is slow. If he buys one, our household transport goes up even if mine doesn’t. I also started a third change today: a cloth bag in my office bag, after counting 31 plastic bags stuffed in our kitchen drawer.",
     "logged_on": "2026-11-24",
     "issue": 0,
-    "simulated": true
+    "simulated": true,
+    "plastic": 1,
+    "plastic_note": "Refused 1 plastic bag (vegetable shop)"
   },
   {
     "date": "2026-11-25",
@@ -195,7 +211,9 @@
     "note": "Mutton again. Thought about swapping Wednesday mutton for chicken instead of dropping Friday. In carbon terms that's probably a bigger cut. In family terms, mutton Wednesday is tradition, so I'm leaving it for now.",
     "logged_on": "2026-11-25",
     "issue": 0,
-    "simulated": true
+    "simulated": true,
+    "plastic": 1,
+    "plastic_note": "Refused 1 plastic bag (kirana pasal)"
   },
   {
     "date": "2026-11-26",
@@ -217,7 +235,9 @@
     "note": "Chicken at home. Started switching the router off at 11 pm. My brother complained twice, then asked if Friday paneer counts as cheating. I said no, that's the point.",
     "logged_on": "2026-11-26",
     "issue": 0,
-    "simulated": true
+    "simulated": true,
+    "plastic": 0,
+    "plastic_note": "No shopping today; cloth bag stayed in my office bag"
   },
   {
     "date": "2026-11-27",
@@ -239,7 +259,9 @@
     "note": "Meat-free Friday done properly this time. Mum made egg curry and rajma and I didn't miss the chicken. At the office I just picked dal bhat from the tiffin and nobody noticed.",
     "logged_on": "2026-11-27",
     "issue": 0,
-    "simulated": true
+    "simulated": true,
+    "plastic": 2,
+    "plastic_note": "Refused 2 plastic bags (fruit stall, pharmacy)"
   },
   {
     "date": "2026-11-28",
@@ -258,10 +280,12 @@
     "screen_hours": 5,
     "power": "- Removed 2 forgotten chargers behind the cupboard\n- Lights and router off at night",
     "progress": "No meat today",
-    "note": "Stayed home. Cleaned out old cables and found two chargers plugged in behind the cupboard, probably on for months. Long cardio session at the gym since there was no office.",
+    "note": "Stayed home. Cleaned out old cables and found two chargers plugged in behind the cupboard, probably on for months. At Bhatbhateni the cashier looked surprised when I said no to three bags. Long cardio session at the gym since there was no office.",
     "logged_on": "2026-11-28",
     "issue": 0,
-    "simulated": true
+    "simulated": true,
+    "plastic": 3,
+    "plastic_note": "Refused 3 plastic bags (Bhatbhateni, vegetable shop, bakery)"
   },
   {
     "date": "2026-11-29",
@@ -283,7 +307,9 @@
     "note": "Meter: 44 units this week vs 47 last week. About 6% less, but the weather and how much Mum cooked matter more than my switching. Did the maths with the WWF formula: our share would need about 48 fewer units a month, almost half, before my score drops by 0.1 tonnes.",
     "logged_on": "2026-11-29",
     "issue": 0,
-    "simulated": true
+    "simulated": true,
+    "plastic": 1,
+    "plastic_note": "Refused 1 plastic bag (vegetable shop)"
   },
   {
     "date": "2026-11-30",
@@ -305,7 +331,9 @@
     "note": "Realised the calculator has only three diet boxes. Going from 3 meat days to 2 keeps me 'mixed', so my food score stays 2.5 t whatever I do. The tool can't see small changes, but small changes are what people actually make.",
     "logged_on": "2026-11-30",
     "issue": 0,
-    "simulated": true
+    "simulated": true,
+    "plastic": 0,
+    "plastic_note": "No shopping today; cloth bag stayed in my office bag"
   },
   {
     "date": "2026-12-01",
@@ -327,7 +355,9 @@
     "note": "Wrote down two things the carbon score ignores. Eggs and meat need land for feed, so my 14 eggs a week sit on farmland somewhere. Our monthly water tanker takes groundwater the valley is already short of. My ecological footprint is bigger than my carbon number.",
     "logged_on": "2026-12-01",
     "issue": 0,
-    "simulated": true
+    "simulated": true,
+    "plastic": 1,
+    "plastic_note": "Refused 1 plastic bag (kirana pasal)"
   },
   {
     "date": "2026-12-02",
@@ -349,7 +379,9 @@
     "note": "Mutton day, smaller portion than usual. Screen time hit 12 hours with month-end reports and an online class at night. Laptops barely show in the calculator, but my eyes noticed.",
     "logged_on": "2026-12-02",
     "issue": 0,
-    "simulated": true
+    "simulated": true,
+    "plastic": 2,
+    "plastic_note": "Refused 2 plastic bags (vegetable shop, pharmacy)"
   },
   {
     "date": "2026-12-03",
@@ -371,7 +403,9 @@
     "note": "Chicken day. By count, my meat days dropped from 3 to 2 a week, a third less. The calculator won't show it, but my plate does. Router-off at 11 is now automatic; my brother switches it off himself.",
     "logged_on": "2026-12-03",
     "issue": 0,
-    "simulated": true
+    "simulated": true,
+    "plastic": 1,
+    "plastic_note": "Refused 1 plastic bag (fruit stall)"
   },
   {
     "date": "2026-12-04",
@@ -393,6 +427,8 @@
     "note": "Third Friday, no meat. Nobody at home even asks now. The switching-off habit is real but small in numbers. The diet habit has been easier to keep than I expected.",
     "logged_on": "2026-12-04",
     "issue": 0,
-    "simulated": true
+    "simulated": true,
+    "plastic": 2,
+    "plastic_note": "Refused 2 plastic bags (Bhatbhateni, kirana pasal)"
   }
 ]

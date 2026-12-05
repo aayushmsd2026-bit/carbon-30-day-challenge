@@ -18,17 +18,38 @@
   const byDate = Object.fromEntries(entries.map((e) => [e.date, e]));
   const fmtDate = (s) => parse(s).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
 
-  // Progress
+  // Overview: ring + totals (as the brief asks)
   const logged = entries.length;
-  requestAnimationFrame(() => { $("progFill").style.width = (logged / cfg.days) * 100 + "%"; });
-  $("progText").textContent = todayN < 1 ? "Starts on 17 November."
-    : todayN > cfg.days ? `Finished. ${logged} of ${cfg.days} days in the diary.`
-    : `Day ${todayN} of ${cfg.days}. ${logged} day${logged === 1 ? "" : "s"} in the diary so far; a new entry is added every night at 9 pm.`;
+  const shownDay = Math.min(Math.max(todayN, 0), cfg.days);
+  $("ringDay").textContent = todayN < 1 ? "0" : shownDay;
+  const C = 2 * Math.PI * 52, ring = $("ringFg");
+  ring.style.strokeDasharray = C; ring.style.strokeDashoffset = C;
+  requestAnimationFrame(() => setTimeout(() => { ring.style.strokeDashoffset = C * (1 - shownDay / cfg.days); }, 150));
+  const tot = (f) => entries.reduce((s, e) => s + (Number(f(e)) || 0), 0);
+  const totals = [
+    [entries.filter((e) => e.gym_min > 0).length, "gym days"],
+    [tot((e) => e.eggs), "eggs eaten"],
+    [entries.filter((e) => e.meat).length, "meat days"],
+    [Math.round(tot((e) => e.km)), "km travelled"],
+    [entries.filter((e) => e.trip).length, entries.filter((e) => e.trip).length === 1 ? "trip" : "trips"],
+    [tot((e) => e.plastic), "plastic bags refused"],
+  ];
+  $("totals").innerHTML = totals.map(([v, l]) => `<div><b data-to="${v}">0</b><span>${l}</span></div>`).join("");
+  $("totals").querySelectorAll("b").forEach((b) => {
+    const to = +b.dataset.to, t0 = performance.now();
+    const step = (t) => { const p = Math.min(1, (t - t0) / 900); b.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))).toLocaleString("en-US"); if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  });
+  $("progText").innerHTML = (todayN > cfg.days ? `Finished: all ${cfg.days} days are in the diary. `
+    : `Day ${shownDay} of ${cfg.days}. ${logged} day${logged === 1 ? "" : "s"} in the diary; a new entry is added every night at 9 pm. `) +
+    `Case study: the diary entries are simulated, written to follow one person’s routine. <a href="#method">How this works</a>`;
+
+  // Section numbers
+  document.querySelectorAll("section .num").forEach((n, i) => { n.textContent = String(i + 1).padStart(2, "0"); });
 
   // Starting point
   $("fpImg").src = cfg.baseline.screenshot;
   $("fpShot").href = cfg.baseline.screenshot;
-  $("changes").innerHTML = cfg.changes.map((c) => `<li><b>${esc(c.title)}</b><span class="muted">${esc(c.detail)}</span></li>`).join("");
   $("household").innerHTML = cfg.household.map((h) => `<li>${esc(h)}</li>`).join("");
 
   // Calendar
@@ -57,6 +78,7 @@
     friday: ["Fridays", (e) => e.weekday === "Friday"],
     trip: ["Trips", (e) => !!e.trip],
     sunday: ["Meter readings", (e) => e.weekday === "Sunday"],
+    bags: ["Bags refused", (e) => (e.plastic || 0) > 0],
   };
   $("chips").innerHTML = Object.entries(filters).map(([k, [label]]) => `<button type="button" data-f="${k}">${label}</button>`).join("");
   $("chips").addEventListener("click", (ev) => { const b = ev.target.closest("button"); if (b) setFilter(b.dataset.f); });
@@ -75,7 +97,7 @@
       <summary><span class="dn">${e.day}</span><span class="hl">${esc(firstSentence(e.note))}<small>${esc(e.weekday)}, ${fmtDate(e.date)}</small></span><span class="tags">${tags}</span></summary>
       <div class="body"><p class="note">${esc(e.note)}</p><dl>
         ${row("Ate", e.meals)}${row("Travel", travel)}${row("Gym", e.gym_min ? `${e.gym_type}, ${e.gym_min} min` : "Rest day")}
-        ${row("Screens", e.screen_hours + " hours")}${row("Power", e.power.replace(/^- /gm, ""))}${row("Challenge", e.progress)}
+        ${row("Screens", e.screen_hours + " hours")}${row("Power", e.power.replace(/^- /gm, ""))}${row("Plastic", e.plastic_note)}${row("Challenge", e.progress)}
       </dl></div></details>`;
   }
   function setFilter(k) {
@@ -100,10 +122,14 @@
     const foodLine = re > meat * 1.1 ? "Rice and my two eggs every morning came out higher than all my meat together."
       : re > meat * 0.9 ? "Rice and my two eggs every morning came out about as high as all my meat together."
       : "Meat was still my biggest food item, but rice and my two eggs every morning were close behind.";
+    const fx = { meatDays: 2, mutton: true, eggs: 2, riceMeals: M.riceMeals };
+    const L = Model.land(fx), Wt = Model.water(fx), sL = Model.sum(Object.values(L)), sW = Model.sum(Object.values(Wt));
+    const landLine = `one plate of mutton a week takes ${Math.round((L.Mutton / sL) * 100)}% of the farmland behind my food, about ${(L.Mutton / 508.72).toFixed(1)} ropani a year, because sheep and goats need so much grazing and feed.`;
+    const waterLine = `rice is ${Math.round((Wt.Rice / sW) * 100)}% of the fresh water behind my food, about ${Math.round(Wt.Rice / 1000)},000 litres a year, because paddy fields are flooded.`;
     $("reflectionBody").innerHTML = ref.sections.map((s) => `<h3>${esc(s.h)}</h3>` +
-      s.p.map((p) => `<p>${esc(p.replace("{final_sentence}", finalSentence).replace("{food_line}", foodLine))}</p>`).join("")).join("");
+      s.p.map((p) => `<p>${esc(p.replace("{final_sentence}", finalSentence).replace("{food_line}", foodLine).replace("{land_line}", landLine).replace("{water_line}", waterLine))}</p>`).join("")).join("");
   }
 
-  $("foot").innerHTML = `Simulated case study by ${esc(cfg.name)}. The diary is an emulation of the persona, not a real record. ` +
+  $("foot").innerHTML = `A case study by ${esc(cfg.name)}. Diary entries are simulated. ` +
     `Data: WWF India Carbon Footprint Calculator; Poore &amp; Nemecek (2018) via Our World in Data.`;
 })();
