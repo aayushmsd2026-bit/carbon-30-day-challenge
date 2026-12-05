@@ -45,7 +45,7 @@
 
   // Overview
   $("course").textContent = cfg.course;
-  if (cfg.simulated) document.querySelector("footer").textContent = "Simulated case study: Days 1–18 were written as an emulation of the persona, not a real diary. Later days are logged through the daily form.";
+  if (cfg.simulated) document.querySelector("footer").textContent = "Simulated case study: every entry is an emulation of the persona, not a real diary. Days 1–18 were written by hand; from Day 19 a script adds one entry each night at 9 PM Nepal time until Day 30.";
   $("title").textContent = cfg.title;
   $("who").textContent = cfg.name + " · " + cfg.persona.join(" · ");
   const shownDay = Math.min(Math.max(todayN, 0), cfg.days);

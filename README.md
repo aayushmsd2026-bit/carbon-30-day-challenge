@@ -1,6 +1,6 @@
 # My Carbon Footprint: 30-Day Challenge
 
-> **Simulated case study.** Days 1–18 (`"simulated": true` in `data/entries.json`) were written as an emulation of the persona, not a real diary. The site labels them.
+> **Simulated case study.** Every entry (`"simulated": true` in `data/entries.json`) is an emulation of the persona, not a real diary, and the site labels them. Days 1–18 were written by hand. From Day 19, `scripts/generate.py` runs every night at 9:00 PM Nepal time through `.github/workflows/daily.yml`. It adds that day's entry using the routine rules, a date-seeded random choice and `data/note_pool.json`, then stops after Day 30 (16 Dec 2026). The daily log form still works if you want to replace a day by hand.
 
 The daily journal for my EDSD 512 assignment (Kathmandu University). It runs from 17 November to 16 December 2026.
 
@@ -19,9 +19,10 @@ My two changes:
 | `data/entries.json` | Confirmed daily entries (starts empty) |
 | `.github/ISSUE_TEMPLATE/daily-log.yml` | The daily log form |
 | `scripts/add_entry.py` | Checks a submitted log and saves it to `entries.json` |
-| `scripts/remind.py` | Works out if today still needs a log, and builds the pre-filled link |
+| `scripts/generate.py` | Writes one simulated entry for a day (rules, date-seeded randomness, note pool) |
+| `data/note_pool.json` | Journal notes the generator picks from, without repeating |
 | `.github/workflows/save-log.yml` | Runs when I submit a log: saves it, commits, pushes and closes the issue |
-| `.github/workflows/daily.yml` | Runs at 9:00 PM Nepal time (15:15 UTC). Opens a reminder with a pre-filled link if today isn't logged. It skips days already logged and stops after Day 30. It can also be run by hand. |
+| `.github/workflows/daily.yml` | Runs at 9:00 PM Nepal time (15:15 UTC). Adds that day's entry, commits and pushes. It skips days that already have an entry and stops after Day 30. It can also be run by hand. |
 
 No paid APIs and no secrets. It uses only the built-in `GITHUB_TOKEN`.
 
