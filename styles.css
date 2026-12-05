@@ -416,9 +416,6 @@ input[type=range]::-moz-range-thumb { width: 16px; height: 16px; border-radius: 
 .empty { color: var(--muted); padding: 20px 0; }
 
 /* ---------- method + footer ---------- */
-#method { padding: 48px 0; }
-#method details summary { cursor: pointer; font-weight: 700; color: var(--head); font-size: 17px; }
-#method .prose { margin-top: 18px; max-width: 900px; }
 footer.band { padding: 56px 0; font-size: 14px; }
 footer .fgrid { display: flex; justify-content: space-between; gap: 30px; flex-wrap: wrap; align-items: center; }
 footer b { color: var(--offwhite); font-family: var(--display); font-size: 18px; }
