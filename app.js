@@ -1,159 +1,109 @@
+// Page shell: progress, diary (calendar + cards), reflection, footer.
 (async function () {
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const WD = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-  const MS_DAY = 86400000;
-
   const load = (p) => fetch(p, { cache: "no-store" }).then((r) => r.json());
-  const [cfg, entries] = await Promise.all([load("data/config.json"), load("data/entries.json").catch(() => [])]);
+  const [cfg, entries, ref] = await Promise.all([
+    load("data/config.json"), load("data/entries.json").catch(() => []), load("data/reflection.json").catch(() => null),
+  ]);
 
-  // Repo for the log form: owner.github.io/repo/ -> owner/repo (or cfg.repo).
-  const repo = cfg.repo || (location.hostname.endsWith("github.io")
-    ? location.hostname.split(".")[0] + "/" + location.pathname.split("/").filter(Boolean)[0]
-    : "OWNER/REPO");
-
+  const DAY = 86400000;
   const iso = (d) => d.toISOString().slice(0, 10);
   const parse = (s) => new Date(s + "T00:00:00Z");
   const todayNPT = iso(new Date(Date.now() + (5 * 60 + 45) * 60000));
   const start = parse(cfg.start_date);
-  const dayOf = (s) => Math.round((parse(s) - start) / MS_DAY) + 1;
-  const dateOf = (n) => iso(new Date(start.getTime() + (n - 1) * MS_DAY));
+  const dayOf = (s) => Math.round((parse(s) - start) / DAY) + 1;
+  const dateOf = (n) => iso(new Date(start.getTime() + (n - 1) * DAY));
   const todayN = dayOf(todayNPT);
   const byDate = Object.fromEntries(entries.map((e) => [e.date, e]));
+  const fmtDate = (s) => parse(s).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
 
-  // Same rules as scripts/common.py: suggestions only, confirmed by me in the form.
-  function prefill(dateStr) {
-    const wd = WD[parse(dateStr).getUTCDay()];
-    const r = cfg.routine[wd];
-    const c = cfg.commute[r.workday ? "workday" : "holiday"];
-    const meatYes = r.meat.toLowerCase().startsWith("yes");
-    const dinner = meatYes ? "rice with " + r.meat.split("—").pop().trim() + " curry" : "dal bhat with seasonal vegetables";
-    const progress = wd === "Friday" ? "Meat-free Friday (was a meat day before the challenge). Power-off routine at home."
-      : meatYes ? "Meat day (one of the 2 allowed). Power-off routine at home." : "No meat today. Power-off routine at home.";
-    return {
-      date: dateStr,
-      meals: `Breakfast: ${cfg.breakfast}\nLunch: ${r.workday ? "office tiffin" : "home lunch"}\nDinner: ${dinner}`,
-      meat: r.meat, eggs: "2", commute: c.text, travel_min: String(c.travel_min), km: String(c.km),
-      gym_type: r.gym_type, gym_min: String(r.gym_min), screen_hours: String(r.screen_hours),
-      power: cfg.power_default, progress,
-    };
-  }
-  const formUrl = (dateStr) => {
-    const p = new URLSearchParams({ template: "daily-log.yml", title: "Log: " + dateStr, ...prefill(dateStr) });
-    return `https://github.com/${repo}/issues/new?${p.toString().replace(/\+/g, "%20")}`;
-  };
+  // Progress
+  const logged = entries.length;
+  requestAnimationFrame(() => { $("progFill").style.width = (logged / cfg.days) * 100 + "%"; });
+  $("progText").textContent = todayN < 1 ? "Starts on 17 November."
+    : todayN > cfg.days ? `Finished. ${logged} of ${cfg.days} days in the diary.`
+    : `Day ${todayN} of ${cfg.days}. ${logged} day${logged === 1 ? "" : "s"} in the diary so far; a new entry is added every night at 9 pm.`;
 
-  // Overview
-  $("course").textContent = cfg.course;
-  if (cfg.simulated) document.querySelector("footer").textContent = "Simulated case study: every entry is an emulation of the persona, not a real diary. Days 1–18 were written by hand; from Day 19 a script adds one entry each night at 9 PM Nepal time until Day 30.";
-  $("title").textContent = cfg.title;
-  $("who").textContent = cfg.name + " · " + cfg.persona.join(" · ");
-  const shownDay = Math.min(Math.max(todayN, 0), cfg.days);
-  $("dayNow").textContent = todayN < 1 ? "Starts soon" : todayN > cfg.days ? "Complete" : `Day ${shownDay}`;
-  $("dayOf").textContent = `of ${cfg.days}`;
-  $("logged").textContent = `${entries.length} day${entries.length === 1 ? "" : "s"} logged`;
-  const C = 2 * Math.PI * 52;
-  const fg = $("ringFg");
-  fg.style.strokeDasharray = C;
-  fg.style.strokeDashoffset = C;
-  requestAnimationFrame(() => { fg.style.strokeDashoffset = C * (1 - entries.length / cfg.days); });
-
-  const lt = $("logToday");
-  if (todayN >= 1 && todayN <= cfg.days && !byDate[todayNPT]) lt.href = formUrl(todayNPT);
-  else if (byDate[todayNPT]) { lt.textContent = "Today is logged ✓"; lt.className = "btn ghost"; lt.removeAttribute("href"); }
-  else lt.className = "btn hidden";
-
-  const sum = (f) => entries.reduce((a, e) => a + (Number(f(e)) || 0), 0);
-  const stats = [
-    ["Gym days", entries.filter((e) => e.gym_min > 0).length],
-    ["Eggs eaten", sum((e) => e.eggs)],
-    ["Meat days", entries.filter((e) => e.meat).length],
-    ["Km travelled", Math.round(sum((e) => e.km))],
-    ["Trips", entries.filter((e) => e.trip).length],
-  ];
-  $("stats").innerHTML = stats.map(([k, v]) => `<div class="stat"><div class="big">${v}</div><div class="muted small">${k}</div></div>`).join("");
-  $("changes").innerHTML = cfg.changes.map((c) => `<li><b>${esc(c.title)}</b><span class="muted small">${esc(c.detail)}</span></li>`).join("");
+  // Starting point
+  $("fpImg").src = cfg.baseline.screenshot;
+  $("fpShot").href = cfg.baseline.screenshot;
+  $("changes").innerHTML = cfg.changes.map((c) => `<li><b>${esc(c.title)}</b><span class="muted">${esc(c.detail)}</span></li>`).join("");
   $("household").innerHTML = cfg.household.map((h) => `<li>${esc(h)}</li>`).join("");
-
-  const b = cfg.baseline;
-  $("fpStart").textContent = `${b.total} t`;
-  $("fpEnd").textContent = cfg.final ? `${cfg.final.total} t` : "Day 30";
-  const max = Math.max(...Object.values(b.breakdown), 0.1);
-  $("fpBars").innerHTML = Object.entries(b.breakdown).map(([k, v]) =>
-    `<div class="bar"><span>${esc(k)}</span><div class="track"><div class="fill" style="width:${(v / max) * 100}%"></div></div><span>${v.toFixed(1)}</span></div>`).join("");
-  $("fpNote").textContent = `${b.unit}. ${b.measured}.`;
-  $("fpImg").src = b.screenshot;
-  $("fpShot").href = b.screenshot;
 
   // Calendar
   const cal = $("cal");
-  ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].forEach((d) => cal.insertAdjacentHTML("beforeend", `<div class="wd">${d}</div>`));
+  ["S", "M", "T", "W", "T", "F", "S"].forEach((d) => cal.insertAdjacentHTML("beforeend", `<div class="wd">${d}</div>`));
   for (let i = 0; i < start.getUTCDay(); i++) cal.insertAdjacentHTML("beforeend", `<div class="cell blank"></div>`);
   for (let n = 1; n <= cfg.days; n++) {
-    const d = dateOf(n);
-    const label = `<b>${n}</b>${parse(d).getUTCDate()}/${parse(d).getUTCMonth() + 1}`;
-    if (byDate[d]) cal.insertAdjacentHTML("beforeend", `<a class="cell done${d === todayNPT ? " today" : ""}" href="#e-${d}">${label}</a>`);
-    else if (d === todayNPT) cal.insertAdjacentHTML("beforeend", `<a class="cell today" href="${formUrl(d)}" target="_blank" rel="noopener" title="Log today">${label}</a>`);
-    else if (n < todayN) cal.insertAdjacentHTML("beforeend", `<a class="cell missed" href="${formUrl(d)}" target="_blank" rel="noopener" title="Log this day">${label}</a>`);
-    else cal.insertAdjacentHTML("beforeend", `<div class="cell">${label}</div>`);
+    const d = dateOf(n), e = byDate[d];
+    const cls = ["cell", e ? "done" : "", e && e.meat ? "meat" : "", d === todayNPT ? "today" : ""].join(" ");
+    const title = e ? `Day ${n}: ${e.meat ? e.meat_detail : "no meat"}${e.trip ? ", trip to " + e.trip : ""}` : `Day ${n}`;
+    cal.insertAdjacentHTML("beforeend", `<div class="${cls}" data-date="${d}" title="${esc(title)}"><b>${n}</b>${fmtDate(d)}</div>`);
   }
-
-  // Journal
-  const cards = $("cards");
-  const sorted = [...entries].sort((a, z) => z.date.localeCompare(a.date));
-  if (!sorted.length) cards.innerHTML = `<p class="empty">No days logged yet. Use “Log today” or tap a grey day in the calendar.</p>`;
-  sorted.forEach((e, i) => {
-    const late = e.logged_on && e.logged_on > e.date;
-    const tags = [
-      e.meat ? `<span class="tag">Meat</span>` : `<span class="tag accent">No meat</span>`,
-      e.gym_min ? `<span class="tag">Gym ${e.gym_min}m</span>` : "",
-      e.trip ? `<span class="tag accent">Trip</span>` : "",
-      e.simulated ? `<span class="tag">Simulated</span>` : late ? `<span class="tag">Logged later</span>` : "",
-    ].join("");
-    const row = (k, v) => (v === "" || v == null ? "" : `<dt>${k}</dt><dd>${esc(v)}</dd>`);
-    cards.insertAdjacentHTML("beforeend", `
-      <details class="entry" id="e-${e.date}" ${i === 0 ? "open" : ""}>
-        <summary><span><span class="t">Day ${e.day} · ${esc(e.weekday)}</span> <span class="muted small">${e.date}</span></span><span class="tags">${tags}</span></summary>
-        <div class="body"><dl>
-          ${row("Ate", e.meals)}${row("Meat", e.meat_detail)}${row("Eggs", e.eggs)}
-          ${row("Commute / trip", e.commute + (e.travel_min ? ` (${e.travel_min} min, ${e.km} km)` : ""))}${row("Trip place", e.trip)}
-          ${row("Gym", e.gym_type + (e.gym_min ? ` — ${e.gym_min} min` : ""))}${row("Screen time", e.screen_hours + " h")}
-          ${row("Power saving", e.power)}${row("Progress", e.progress)}
-          ${late && !e.simulated ? row("Logged on", e.logged_on) : ""}
-        </dl><p class="note">${esc(e.note)}</p></div>
-      </details>`);
+  cal.addEventListener("click", (ev) => {
+    const c = ev.target.closest(".cell.done");
+    if (!c) return;
+    setFilter("all");
+    const card = document.getElementById("e-" + c.dataset.date);
+    if (card) { card.open = true; card.scrollIntoView({ behavior: "smooth", block: "center" }); }
   });
 
-  // Charts (plain SVG, Day 1-30)
-  function bars(el, key, unit) {
-    const vals = Array.from({ length: cfg.days }, (_, i) => Number(byDate[dateOf(i + 1)]?.[key]) || 0);
-    if (!entries.length) { el.innerHTML = `<p class="empty">Appears once days are logged.</p>`; return; }
-    const W = 600, H = 170, pad = 22, bw = (W - pad) / cfg.days, top = Math.max(...vals, 1);
-    let s = `<svg viewBox="0 0 ${W} ${H + 18}" role="img" aria-label="${key} by day"><line class="axis" x1="${pad}" y1="${H}" x2="${W}" y2="${H}"/>`;
-    s += `<text x="0" y="12">${top}${unit}</text><text x="0" y="${H}">0</text>`;
-    vals.forEach((v, i) => {
-      const h = (v / top) * (H - 16), x = pad + i * bw + 2;
-      if (v) s += `<rect class="b" x="${x}" y="${H - h}" width="${bw - 4}" height="${h}" rx="3"><title>Day ${i + 1}: ${v}${unit}</title></rect>`;
-      if ((i + 1) % 5 === 0 || i === 0) s += `<text x="${x + (bw - 4) / 2}" y="${H + 14}" text-anchor="middle">${i + 1}</text>`;
-    });
-    el.innerHTML = s + "</svg>";
-    el.classList.add("chart");
-  }
-  bars($("chartGym"), "gym_min", "m");
-  bars($("chartScreen"), "screen_hours", "h");
+  // Diary cards with filters
+  const filters = {
+    all: ["All days", () => true],
+    meat: ["Meat days", (e) => e.meat],
+    veg: ["No meat", (e) => !e.meat],
+    friday: ["Fridays", (e) => e.weekday === "Friday"],
+    trip: ["Trips", (e) => !!e.trip],
+    sunday: ["Meter readings", (e) => e.weekday === "Sunday"],
+  };
+  $("chips").innerHTML = Object.entries(filters).map(([k, [label]]) => `<button type="button" data-f="${k}">${label}</button>`).join("");
+  $("chips").addEventListener("click", (ev) => { const b = ev.target.closest("button"); if (b) setFilter(b.dataset.f); });
 
-  // ---------- Reflection ----------
-  try {
-    const ref = await load("data/reflection.json");
-    const fin = cfg.final ? `${cfg.final.total} t` : "not measured yet (Day 30 is 16 December)";
-    let comment = "I expect it to stay close to 5.8 t, and the reasons are part of what I learned.";
+  function firstSentence(s) { const m = String(s).match(/^.*?[.!?](\s|$)/); return m ? m[0].trim() : s; }
+  function card(e) {
+    const tags = [
+      e.weekday === "Friday" && !e.meat ? `<span class="tag g">Meat-free Friday</span>` : "",
+      e.weekday === "Friday" && e.meat ? `<span class="tag r">Slip</span>` : "",
+      e.meat && e.weekday !== "Friday" ? `<span class="tag r">${esc(e.meat_detail.replace(/^Yes\s*—\s*/i, ""))}</span>` : "",
+      e.trip ? `<span class="tag">${esc(e.trip)}</span>` : "",
+    ].join("");
+    const row = (k, v) => (v === "" || v == null ? "" : `<dt>${k}</dt><dd>${esc(v)}</dd>`);
+    const travel = e.travel_min ? `${e.commute} (${e.travel_min} min, ${e.km} km)` : e.commute;
+    return `<details class="entry" id="e-${e.date}">
+      <summary><span class="dn">${e.day}</span><span class="hl">${esc(firstSentence(e.note))}<small>${esc(e.weekday)}, ${fmtDate(e.date)}</small></span><span class="tags">${tags}</span></summary>
+      <div class="body"><p class="note">${esc(e.note)}</p><dl>
+        ${row("Ate", e.meals)}${row("Travel", travel)}${row("Gym", e.gym_min ? `${e.gym_type}, ${e.gym_min} min` : "Rest day")}
+        ${row("Screens", e.screen_hours + " hours")}${row("Power", e.power.replace(/^- /gm, ""))}${row("Challenge", e.progress)}
+      </dl></div></details>`;
+  }
+  function setFilter(k) {
+    [...$("chips").children].forEach((b) => b.classList.toggle("on", b.dataset.f === k));
+    const list = [...entries].reverse().filter(filters[k][1]);
+    $("cards").innerHTML = list.length ? list.map(card).join("") : `<p class="empty">No days match yet.</p>`;
+  }
+  setFilter("all");
+
+  // Reflection
+  if (ref) {
+    let finalSentence = "I re-run the calculator on Day 30 (16 December), so the final number isn’t in yet. I don’t expect it to move much, and the reasons turned out to be the most interesting part of the month.";
     if (cfg.final) {
       const d = cfg.final.total - cfg.baseline.total;
-      comment = Math.abs(d) < 0.05 ? "The number did not move. That was a finding in itself, and the reasons are below."
-        : `That is a change of ${d > 0 ? "+" : "−"}${Math.abs(d).toFixed(1)} t.`;
+      finalSentence = `After 30 days my result was ${cfg.final.total} t. ` + (Math.abs(d) < 0.05
+        ? "It didn’t move at all, and the reasons turned out to be the most interesting part of the month."
+        : `That is ${d < 0 ? "down" : "up"} ${Math.abs(d).toFixed(1)} t.`);
     }
+    const M = Model.measure(entries);
+    const f = Model.food({ meatDays: 2, mutton: true, eggs: 2, riceMeals: M.riceMeals });
+    const re = f.Rice + f.Eggs, meat = f.Mutton + f.Chicken;
+    const foodLine = re > meat * 1.1 ? "Rice and my two eggs every morning came out higher than all my meat together."
+      : re > meat * 0.9 ? "Rice and my two eggs every morning came out about as high as all my meat together."
+      : "Meat was still my biggest food item, but rice and my two eggs every morning were close behind.";
     $("reflectionBody").innerHTML = ref.sections.map((s) => `<h3>${esc(s.h)}</h3>` +
-      s.p.map((p) => `<p>${esc(p.replace("{final_comment}", comment).replace("{final}", fin))}</p>`).join("")).join("") +
-      `<p class="muted small">Part of the simulated case study.</p>`;
-  } catch (err) { $("reflectionBody").textContent = "Reflection not available."; }
+      s.p.map((p) => `<p>${esc(p.replace("{final_sentence}", finalSentence).replace("{food_line}", foodLine))}</p>`).join("")).join("");
+  }
+
+  $("foot").innerHTML = `Simulated case study by ${esc(cfg.name)}. The diary is an emulation of the persona, not a real record. ` +
+    `Data: WWF India Carbon Footprint Calculator; Poore &amp; Nemecek (2018) via Our World in Data.`;
 })();

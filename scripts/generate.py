@@ -13,10 +13,11 @@ import random
 from common import ROOT, day_number, load, today_npt, weekday
 
 TRIPS = [("Dhulikhel", 32, 140), ("Bhaktapur Durbar Square", 8, 50), ("Changunarayan", 14, 80), ("Nagarkot", 34, 150)]
-LUNCH = ["office tiffin: dal bhat", "office tiffin: chowmein", "office tiffin: dal bhat with saag",
-         "office tiffin: roti and aloo tarkari", "office tiffin: beaten rice and chana", "packed lunch from home"]
+LUNCH = ["dal bhat (office canteen)", "chowmein (office canteen)", "dal bhat with saag (office canteen)",
+         "roti and aloo tarkari (office canteen)", "beaten rice and chana (office canteen)", "packed lunch from home: roti and tarkari"]
 VEG_DINNER = ["dal bhat with cauliflower tarkari", "dal bhat with saag and radish achar", "rice, rajma and gundruk",
-              "dal bhat with pumpkin tarkari", "rice, mixed dal and mula ko achar", "roti, paneer and peas", "veg momo at home"]
+              "dal bhat with pumpkin tarkari", "rice, mixed dal and mula ko achar", "roti, paneer and peas", "veg momo at home",
+              "dhido and gundruk ko jhol", "veg thukpa", "roti, black dal and saag"]
 FINAL_NOTE = ("Day 30. Over the month my meat days fell from three a week to two, with one slip, and the house now "
               "switches off chargers and the router without me asking. The calculator will probably show almost no "
               "change, because its diet boxes are too broad and the household part is fixed. The real result is the "
@@ -71,7 +72,7 @@ def main():
         "No — meat-free Friday" if wd == "Friday" else "No")
     dinner = ("rice with mutton curry" if wd == "Wednesday" else "rice with chicken curry" if wd == "Thursday"
               else rng.choice(VEG_DINNER))
-    lunch = "lunch out" if trip else "home lunch" if sat else rng.choice(LUNCH)
+    lunch = f"dal bhat at a {trip[0]} restaurant" if trip else "home lunch" if sat else rng.choice(LUNCH)
 
     if trip:
         commute, km, mins = f"Day trip to {trip[0]} (public bus)", trip[1], trip[2]
@@ -83,11 +84,11 @@ def main():
     gym_min = 45 if sat else rng.choice([55, 60, 60, 65, 70])
     screen = (4 if trip else rng.choice([5, 6])) if sat else rng.choice([9, 9.5, 10, 10.5, 11])
     meter = rng.choice([43, 44, 45, 46])
-    power = ("- Chargers left on while everyone was out (missed)" if trip
+    power = ("- Missed: nobody was home, chargers stayed on all day" if trip
              else "- Lights and chargers off before bed\n- Router off at 11 pm")
-    progress = ("Meat-free Friday ✓" if wd == "Friday" else "Meat day (1 of 2 allowed)" if meat else "No meat today")
+    progress = ("Meat-free Friday kept" if wd == "Friday" else "Meat day (one of the two)" if meat else "No meat today")
     if wd == "Sunday":
-        progress += f"; weekly meter reading: {meter} units"
+        progress += f". Meter: {meter} units this week"
 
     used = {e.get("note_id") for e in entries}
     if n == cfg["days"]:

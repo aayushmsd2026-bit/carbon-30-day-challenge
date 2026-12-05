@@ -36,7 +36,7 @@ def prefill(cfg, date):
     c = cfg["commute"]["workday" if r["workday"] else "holiday"]
     meat_yes = r["meat"].lower().startswith("yes")
     dinner = "rice with " + r["meat"].split("—")[-1].strip() + " curry" if meat_yes else "dal bhat with seasonal vegetables"
-    lunch = "office tiffin" if r["workday"] else "home lunch"
+    lunch = "dal bhat (office canteen)" if r["workday"] else "home lunch"
     meals = f"Breakfast: {cfg['breakfast']}\nLunch: {lunch}\nDinner: {dinner}"
     if wd == "Friday":
         progress = "Meat-free Friday (was a meat day before the challenge). Power-off routine at home."

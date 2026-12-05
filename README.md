@@ -14,7 +14,11 @@ My two changes:
 
 | Path | What it does |
 |---|---|
-| `index.html`, `styles.css`, `app.js` | The site: overview, calendar, journal and charts. Plain HTML/CSS/JS, no build step. |
+| `index.html`, `styles.css` | The page. Plain HTML/CSS/JS, no build step. |
+| `model.js` | All the maths: WWF calculator factors, the food estimate (Poore & Nemecek 2018 via Our World in Data) and the numbers measured from the diary |
+| `story.js` | The interactive part: quiz, simulator, receipt, time vs carbon, day chart, weekly table, levers |
+| `app.js` | Progress bar, calendar, diary cards with filters, reflection |
+| `data/reflection.json` | The written reflection (some lines fill in from the data) |
 | `data/config.json` | Challenge settings, my routine (used for pre-fill), my two changes, household, footprint results |
 | `data/entries.json` | Confirmed daily entries (starts empty) |
 | `.github/ISSUE_TEMPLATE/daily-log.yml` | The daily log form |
