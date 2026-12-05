@@ -1,0 +1,41 @@
+name: Daily reminder (9 PM Nepal)
+
+on:
+  schedule:
+    - cron: "15 15 * * *"   # 15:15 UTC = 21:00 Nepal time
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Optional date to check (YYYY-MM-DD). Empty = today in Nepal."
+        required: false
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check if today needs a log
+        id: r
+        env:
+          REPO: ${{ github.repository }}
+          DATE: ${{ inputs.date }}
+        run: python3 scripts/remind.py
+
+      - name: Open reminder issue (once per day)
+        if: steps.r.outputs.skip == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: ${{ steps.r.outputs.title }}
+        run: |
+          gh label create reminder --color FBCA04 --description "Daily log reminder" --force
+          open=$(gh issue list --label reminder --state open --json title --jq '.[].title')
+          if printf '%s\n' "$open" | grep -Fxq "$TITLE"; then
+            echo "Reminder already open."
+          else
+            gh issue create --title "$TITLE" --body-file reminder.md --label reminder
+          fi

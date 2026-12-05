@@ -1,0 +1,81 @@
+name: Daily log
+description: Confirm what really happened on one day of the 30-day challenge
+title: "Log: "
+labels: ["daily-log"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The fields are pre-filled from my usual routine. **Change anything that was different**, write the journal note in my own words, tick the box and submit. A bot saves it to the site within a minute.
+  - type: input
+    id: date
+    attributes:
+      label: Date
+      description: YYYY-MM-DD (17 Nov to 16 Dec 2026)
+    validations:
+      required: true
+  - type: textarea
+    id: meals
+    attributes:
+      label: What I ate
+  - type: input
+    id: meat
+    attributes:
+      label: Meat today
+      description: Start with "Yes" or "No", e.g. "Yes — chicken"
+  - type: input
+    id: eggs
+    attributes:
+      label: Eggs eaten
+  - type: input
+    id: commute
+    attributes:
+      label: Commute or trip
+  - type: input
+    id: travel_min
+    attributes:
+      label: Travel time (minutes)
+  - type: input
+    id: km
+    attributes:
+      label: Distance travelled (km)
+  - type: input
+    id: trip
+    attributes:
+      label: Trip place (if any)
+      description: e.g. Nagarkot, Dhulikhel, Bhaktapur Durbar Square. Leave empty if no trip.
+  - type: input
+    id: gym_type
+    attributes:
+      label: Gym workout
+  - type: input
+    id: gym_min
+    attributes:
+      label: Gym minutes
+      description: 0 if I skipped the gym
+  - type: input
+    id: screen_hours
+    attributes:
+      label: Laptop/screen time (hours)
+  - type: textarea
+    id: power
+    attributes:
+      label: Power-saving actions
+  - type: textarea
+    id: progress
+    attributes:
+      label: Challenge progress
+  - type: textarea
+    id: note
+    attributes:
+      label: Journal note
+      description: 3–5 sentences in my own words — what worked, what was hard, what surprised me.
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmation
+      options:
+        - label: This is what really happened on this date.
+          required: true

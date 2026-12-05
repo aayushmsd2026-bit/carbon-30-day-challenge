@@ -1,0 +1,64 @@
+name: Save confirmed daily log
+
+on:
+  issues:
+    types: [opened, edited]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: save-log
+  cancel-in-progress: false
+
+jobs:
+  save:
+    # Only logs written by the repo owner through the "Daily log" form are saved.
+    if: contains(github.event.issue.labels.*.name, 'daily-log') && github.event.issue.user.login == github.repository_owner
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Parse and save entry
+        id: add
+        continue-on-error: true
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_CREATED: ${{ github.event.issue.created_at }}
+        run: cd scripts && python3 add_entry.py
+
+      - name: Commit and push
+        if: steps.add.outcome == 'success'
+        env:
+          DAY: ${{ steps.add.outputs.day }}
+          DATE: ${{ steps.add.outputs.date }}
+        run: |
+          git config user.name "challenge-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/entries.json
+          if git diff --cached --quiet; then echo "No change."; exit 0; fi
+          git commit -m "Log Day $DAY ($DATE)"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
+
+      - name: Close log and today's reminder
+        if: steps.add.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUM: ${{ github.event.issue.number }}
+          DAY: ${{ steps.add.outputs.day }}
+          DATE: ${{ steps.add.outputs.date }}
+        run: |
+          gh issue comment "$NUM" --body "Saved as Day $DAY ($DATE). The site updates in about a minute. Edit this issue to change the entry."
+          gh issue close "$NUM"
+          for n in $(gh issue list --label reminder --state open --json number,title --jq ".[] | select(.title | contains(\"$DATE\")) | .number"); do
+            gh issue close "$n" --comment "Logged in #$NUM."
+          done
+
+      - name: Explain what to fix
+        if: steps.add.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUM: ${{ github.event.issue.number }}
+        run: gh issue comment "$NUM" --body-file errors.md

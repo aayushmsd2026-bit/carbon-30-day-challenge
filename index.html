@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>My Carbon Footprint: 30-Day Challenge</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <nav>
+      <a href="#overview">Overview</a>
+      <a href="#calendar">Calendar</a>
+      <a href="#journal">Journal</a>
+      <a href="#charts">Charts</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="overview" class="hero">
+      <p class="eyebrow" id="course"></p>
+      <h1 id="title">My Carbon Footprint: 30-Day Challenge</h1>
+      <p class="sub" id="who"></p>
+
+      <div class="ring-row">
+        <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+          <circle class="ring-bg" cx="60" cy="60" r="52"/>
+          <circle class="ring-fg" id="ringFg" cx="60" cy="60" r="52"/>
+        </svg>
+        <div class="ring-text">
+          <div class="big" id="dayNow">Day –</div>
+          <div class="muted" id="dayOf">of 30</div>
+          <div class="muted small" id="logged"></div>
+        </div>
+      </div>
+
+      <a class="btn" id="logToday" href="#" target="_blank" rel="noopener">Log today</a>
+
+      <div class="stats" id="stats"></div>
+
+      <div class="grid2">
+        <div class="card">
+          <h3>My two changes</h3>
+          <ul class="plain" id="changes"></ul>
+        </div>
+        <div class="card">
+          <h3>Household</h3>
+          <ul class="plain" id="household"></ul>
+        </div>
+      </div>
+
+      <div class="card footprint">
+        <div>
+          <h3>Carbon footprint</h3>
+          <p class="muted small">WWF India Carbon Footprint Calculator</p>
+          <div class="fp-row">
+            <div><div class="muted small">Start</div><div class="big" id="fpStart">–</div></div>
+            <div><div class="muted small">After 30 days</div><div class="big" id="fpEnd">–</div></div>
+          </div>
+          <div id="fpBars" class="fp-bars"></div>
+          <p class="muted small" id="fpNote"></p>
+        </div>
+        <a id="fpShot" target="_blank" rel="noopener"><img id="fpImg" alt="Screenshot of the starting calculator result"></a>
+      </div>
+    </section>
+
+    <section id="calendar">
+      <h2>Calendar</h2>
+      <div class="legend">
+        <span><i class="dot done"></i>Logged</span>
+        <span><i class="dot today"></i>Today</span>
+        <span><i class="dot missed"></i>Not logged yet</span>
+        <span><i class="dot upcoming"></i>Upcoming</span>
+      </div>
+      <div class="cal" id="cal"></div>
+    </section>
+
+    <section id="journal">
+      <h2>Journal</h2>
+      <div id="cards"></div>
+    </section>
+
+    <section id="charts">
+      <h2>Charts</h2>
+      <div class="card"><h3>Gym minutes</h3><div id="chartGym"></div></div>
+      <div class="card"><h3>Laptop / screen time (hours)</h3><div id="chartScreen"></div></div>
+    </section>
+  </main>
+
+  <footer class="muted small">Every entry is confirmed by me through a daily log form. Days logged after the date are marked “logged later”.</footer>
+  <script src="app.js"></script>
+</body>
+</html>
