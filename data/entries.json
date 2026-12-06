@@ -455,5 +455,30 @@
     "logged_on": "2026-12-06",
     "issue": 0,
     "simulated": true
+  },
+  {
+    "date": "2026-12-07",
+    "day": 21,
+    "weekday": "Monday",
+    "meals": "Breakfast: 2 boiled eggs\nLunch: dal bhat with saag (office canteen)\nDinner: roti, black dal and saag",
+    "meat": false,
+    "meat_detail": "No",
+    "eggs": 2,
+    "commute": "Public bus Kaushaltar ⇄ Babarmahal",
+    "travel_min": 80,
+    "km": 21,
+    "trip": "",
+    "gym_type": "Pull (back, biceps)",
+    "gym_min": 60,
+    "screen_hours": 10,
+    "power": "- Lights and chargers off before bed\n- Router off at 11 pm",
+    "plastic": 1,
+    "plastic_note": "Refused 1 plastic bag (vegetable shop)",
+    "progress": "No meat today",
+    "note": "Dad's scooter plan is back. I showed him the bus costs less and he said time matters more to him. Hard to argue; climate choices compete with real daily trade-offs.",
+    "note_id": "work-5",
+    "logged_on": "2026-12-07",
+    "issue": 0,
+    "simulated": true
   }
 ]
