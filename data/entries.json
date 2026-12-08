@@ -480,5 +480,30 @@
     "logged_on": "2026-12-07",
     "issue": 0,
     "simulated": true
+  },
+  {
+    "date": "2026-12-08",
+    "day": 22,
+    "weekday": "Tuesday",
+    "meals": "Breakfast: 2 boiled eggs\nLunch: chowmein (office canteen)\nDinner: rice, mixed dal and mula ko achar",
+    "meat": false,
+    "meat_detail": "No",
+    "eggs": 2,
+    "commute": "Public bus Kaushaltar ⇄ Babarmahal",
+    "travel_min": 85,
+    "km": 21,
+    "trip": "",
+    "gym_type": "Legs and core",
+    "gym_min": 70,
+    "screen_hours": 10,
+    "power": "- Lights and chargers off before bed\n- Router off at 11 pm",
+    "plastic": 0,
+    "plastic_note": "No shopping today; cloth bag stayed in my office bag",
+    "progress": "No meat today",
+    "note": "Long day on the laptop, close to 10 hours. Screens are a small part of my footprint, yet they are where most of my day goes. Not every big part of life is a big part of emissions.",
+    "note_id": "work-3",
+    "logged_on": "2026-12-08",
+    "issue": 0,
+    "simulated": true
   }
 ]
