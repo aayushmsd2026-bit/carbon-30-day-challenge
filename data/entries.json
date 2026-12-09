@@ -505,5 +505,30 @@
     "logged_on": "2026-12-08",
     "issue": 0,
     "simulated": true
+  },
+  {
+    "date": "2026-12-09",
+    "day": 23,
+    "weekday": "Wednesday",
+    "meals": "Breakfast: 2 boiled eggs\nLunch: chowmein (office canteen)\nDinner: rice with mutton curry",
+    "meat": true,
+    "meat_detail": "Yes — mutton",
+    "eggs": 2,
+    "commute": "Public bus Kaushaltar ⇄ Babarmahal",
+    "travel_min": 110,
+    "km": 21,
+    "trip": "",
+    "gym_type": "Push (chest, shoulders, triceps)",
+    "gym_min": 70,
+    "screen_hours": 9.5,
+    "power": "- Lights and chargers off before bed\n- Router off at 11 pm",
+    "plastic": 2,
+    "plastic_note": "Refused 2 plastic bags (kirana pasal, pharmacy)",
+    "progress": "Meat day (one of the two)",
+    "note": "Mutton day. Asked Mum if we could try chicken on Wednesdays next month. She said Dad would complain, so the conversation continues. Diet is a family decision, not a personal one.",
+    "note_id": "wed-1",
+    "logged_on": "2026-12-09",
+    "issue": 0,
+    "simulated": true
   }
 ]
