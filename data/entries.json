@@ -530,5 +530,30 @@
     "logged_on": "2026-12-09",
     "issue": 0,
     "simulated": true
+  },
+  {
+    "date": "2026-12-10",
+    "day": 24,
+    "weekday": "Thursday",
+    "meals": "Breakfast: 2 boiled eggs\nLunch: dal bhat with saag (office canteen)\nDinner: rice with chicken curry",
+    "meat": true,
+    "meat_detail": "Yes — chicken",
+    "eggs": 2,
+    "commute": "Public bus Kaushaltar ⇄ Babarmahal",
+    "travel_min": 100,
+    "km": 21,
+    "trip": "",
+    "gym_type": "Pull (back, biceps)",
+    "gym_min": 65,
+    "screen_hours": 10.5,
+    "power": "- Lights and chargers off before bed\n- Router off at 11 pm",
+    "plastic": 2,
+    "plastic_note": "Refused 2 plastic bags (Bhatbhateni, kirana pasal)",
+    "progress": "Meat day (one of the two)",
+    "note": "Chicken day, and a busy one at the office. On tired days the easy choice wins, which is why the plan worked better when it was fixed to a weekday than when it was 'eat less meat'.",
+    "note_id": "thu-2",
+    "logged_on": "2026-12-10",
+    "issue": 0,
+    "simulated": true
   }
 ]
