@@ -555,5 +555,30 @@
     "logged_on": "2026-12-10",
     "issue": 0,
     "simulated": true
+  },
+  {
+    "date": "2026-12-11",
+    "day": 25,
+    "weekday": "Friday",
+    "meals": "Breakfast: 2 boiled eggs\nLunch: packed lunch from home: roti and tarkari\nDinner: roti, paneer and peas",
+    "meat": false,
+    "meat_detail": "No — meat-free Friday",
+    "eggs": 2,
+    "commute": "Public bus Kaushaltar ⇄ Babarmahal",
+    "travel_min": 95,
+    "km": 21,
+    "trip": "",
+    "gym_type": "Legs and core",
+    "gym_min": 55,
+    "screen_hours": 9,
+    "power": "- Lights and chargers off before bed\n- Router off at 11 pm",
+    "plastic": 3,
+    "plastic_note": "Refused 3 plastic bags (Bhatbhateni, vegetable shop, kirana pasal)",
+    "progress": "Meat-free Friday kept",
+    "note": "No meat today. Mum made rajma and I realised Friday dinners have become more varied, not less. Cutting one thing made room for others.",
+    "note_id": "fri-2",
+    "logged_on": "2026-12-11",
+    "issue": 0,
+    "simulated": true
   }
 ]
