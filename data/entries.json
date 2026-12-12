@@ -580,5 +580,30 @@
     "logged_on": "2026-12-11",
     "issue": 0,
     "simulated": true
+  },
+  {
+    "date": "2026-12-12",
+    "day": 26,
+    "weekday": "Saturday",
+    "meals": "Breakfast: 2 boiled eggs\nLunch: dal bhat at a Dhulikhel restaurant\nDinner: veg momo at home",
+    "meat": false,
+    "meat_detail": "No",
+    "eggs": 2,
+    "commute": "Day trip to Dhulikhel (public bus)",
+    "travel_min": 140,
+    "km": 32,
+    "trip": "Dhulikhel",
+    "gym_type": "Full body",
+    "gym_min": 45,
+    "screen_hours": 4,
+    "power": "- Missed: nobody was home, chargers stayed on all day",
+    "plastic": 3,
+    "plastic_note": "Refused 3 plastic bags (vegetable shop, pharmacy, Bhatbhateni)",
+    "progress": "No meat today",
+    "note": "Day trip to Dhulikhel. The bus up was full of families going for the view. Travel was most of today's footprint, but I can't imagine the challenge being about never going anywhere. The point is knowing what each choice costs.",
+    "note_id": "sat-trip-1",
+    "logged_on": "2026-12-12",
+    "issue": 0,
+    "simulated": true
   }
 ]
