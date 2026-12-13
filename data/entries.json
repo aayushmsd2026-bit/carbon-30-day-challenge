@@ -605,5 +605,30 @@
     "logged_on": "2026-12-12",
     "issue": 0,
     "simulated": true
+  },
+  {
+    "date": "2026-12-13",
+    "day": 27,
+    "weekday": "Sunday",
+    "meals": "Breakfast: 2 boiled eggs\nLunch: packed lunch from home: roti and tarkari\nDinner: rice, rajma and gundruk",
+    "meat": false,
+    "meat_detail": "No",
+    "eggs": 2,
+    "commute": "Public bus Kaushaltar ⇄ Babarmahal",
+    "travel_min": 90,
+    "km": 21,
+    "trip": "",
+    "gym_type": "Push (chest, shoulders, triceps)",
+    "gym_min": 55,
+    "screen_hours": 10,
+    "power": "- Lights and chargers off before bed\n- Router off at 11 pm",
+    "plastic": 1,
+    "plastic_note": "Refused 1 plastic bag (Bhatbhateni)",
+    "progress": "No meat today. Meter: 44 units this week",
+    "note": "Meter showed 44 units. My brother now reads it before I do and argues about why it changed. Getting the family interested might be the most useful result so far.",
+    "note_id": "sun-meter-2",
+    "logged_on": "2026-12-13",
+    "issue": 0,
+    "simulated": true
   }
 ]
