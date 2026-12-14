@@ -630,5 +630,30 @@
     "logged_on": "2026-12-13",
     "issue": 0,
     "simulated": true
+  },
+  {
+    "date": "2026-12-14",
+    "day": 28,
+    "weekday": "Monday",
+    "meals": "Breakfast: 2 boiled eggs\nLunch: beaten rice and chana (office canteen)\nDinner: roti, paneer and peas",
+    "meat": false,
+    "meat_detail": "No",
+    "eggs": 2,
+    "commute": "Public bus Kaushaltar ⇄ Babarmahal",
+    "travel_min": 90,
+    "km": 21,
+    "trip": "",
+    "gym_type": "Pull (back, biceps)",
+    "gym_min": 65,
+    "screen_hours": 10,
+    "power": "- Lights and chargers off before bed\n- Router off at 11 pm",
+    "plastic": 1,
+    "plastic_note": "Refused 1 plastic bag (Bhatbhateni)",
+    "progress": "No meat today",
+    "note": "Printed a long report at the office and then realised I only needed two pages. Paper barely counts in the calculator, but waste is waste. Started previewing before printing.",
+    "note_id": "work-2",
+    "logged_on": "2026-12-14",
+    "issue": 0,
+    "simulated": true
   }
 ]
