@@ -655,5 +655,30 @@
     "logged_on": "2026-12-14",
     "issue": 0,
     "simulated": true
+  },
+  {
+    "date": "2026-12-15",
+    "day": 29,
+    "weekday": "Tuesday",
+    "meals": "Breakfast: 2 boiled eggs\nLunch: beaten rice and chana (office canteen)\nDinner: dal bhat with cauliflower tarkari",
+    "meat": false,
+    "meat_detail": "No",
+    "eggs": 2,
+    "commute": "Public bus Kaushaltar ⇄ Babarmahal",
+    "travel_min": 105,
+    "km": 21,
+    "trip": "",
+    "gym_type": "Legs and core",
+    "gym_min": 60,
+    "screen_hours": 10,
+    "power": "- Lights and chargers off before bed\n- Router off at 11 pm",
+    "plastic": 3,
+    "plastic_note": "Refused 3 plastic bags (vegetable shop, kirana pasal, pharmacy)",
+    "progress": "No meat today",
+    "note": "Packed my own lunch to avoid the plastic-wrapped snacks near the office. Small, but it saved money too, which might be the best argument for most people.",
+    "note_id": "work-6",
+    "logged_on": "2026-12-15",
+    "issue": 0,
+    "simulated": true
   }
 ]
