@@ -680,5 +680,30 @@
     "logged_on": "2026-12-15",
     "issue": 0,
     "simulated": true
+  },
+  {
+    "date": "2026-12-16",
+    "day": 30,
+    "weekday": "Wednesday",
+    "meals": "Breakfast: 2 boiled eggs\nLunch: roti and aloo tarkari (office canteen)\nDinner: rice with mutton curry",
+    "meat": true,
+    "meat_detail": "Yes — mutton",
+    "eggs": 2,
+    "commute": "Public bus Kaushaltar ⇄ Babarmahal",
+    "travel_min": 80,
+    "km": 21,
+    "trip": "",
+    "gym_type": "Push (chest, shoulders, triceps)",
+    "gym_min": 60,
+    "screen_hours": 9.5,
+    "power": "- Lights and chargers off before bed\n- Router off at 11 pm",
+    "plastic": 1,
+    "plastic_note": "Refused 1 plastic bag (Bhatbhateni)",
+    "progress": "Meat day (one of the two)",
+    "note": "Day 30. Over the month my meat days fell from three a week to two, with one slip. The house now switches off chargers and the router without me asking, and my cloth bag turned down 31 plastic bags. The calculator barely moves, because its diet boxes are too broad and half my score is a fixed household charge. The real result is the habits, and knowing which choices matter most: what I eat, not the lights I switch off.",
+    "note_id": "final",
+    "logged_on": "2026-12-16",
+    "issue": 0,
+    "simulated": true
   }
 ]

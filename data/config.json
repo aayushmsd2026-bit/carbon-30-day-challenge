@@ -51,7 +51,11 @@
       "Office": 0.2
     }
   },
-  "final": null,
+  "final": {
+    "total": 5.8,
+    "exact": 5.78,
+    "method": "WWF India formula with the diary's measured inputs"
+  },
   "routine": {
     "Sunday": {
       "workday": true,
