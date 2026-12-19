@@ -51,6 +51,7 @@ if (!location.hash) window.scrollTo(0, 0);
     const cls = e ? (e.meat ? "m" : "d") : d === todayNPT ? "t" : "";
     return `<i class="${cls}" style="animation-delay:${200 + i * 28}ms" title="Day ${i + 1}${e ? (e.meat ? ": meat day" : ": logged") : ""}"></i>`;
   }).join("");
+  if (todayN > cfg.days) document.querySelector(".dotkey .open")?.remove();
 
 
   // One tooltip for every chart: hover on desktop, tap on phones.
@@ -79,9 +80,7 @@ if (!location.hash) window.scrollTo(0, 0);
   });
   addEventListener("scroll", () => { tip.style.opacity = 0; }, { passive: true });
 
-  // Scroll reveal + active menu link
-  const io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }), { threshold: 0.12 });
-  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+  // Active menu link
   const links = [...document.querySelectorAll("#navLinks a")];
   const spy = new IntersectionObserver((es) => es.forEach((en) => {
     if (!en.isIntersecting) return;
@@ -91,8 +90,6 @@ if (!location.hash) window.scrollTo(0, 0);
   }), { rootMargin: "-45% 0px -50% 0px" });
   links.forEach((l) => { const s = document.querySelector(l.getAttribute("href")); if (s) spy.observe(s); });
 
-  // Section numbers
-  document.querySelectorAll("section .num").forEach((n, i) => { n.textContent = String(i + 1).padStart(2, "0"); });
 
   // Starting point
   $("fpImg").src = cfg.baseline.screenshot;
