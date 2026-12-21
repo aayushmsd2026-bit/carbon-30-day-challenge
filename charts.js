@@ -147,7 +147,7 @@
   nt("nt-gym", `<b>${E.filter((e) => e.gym_min > 0).length} of ${M.n}</b> days, ${Math.round(M.gymMin / 60)} hours in total. Gold bars are Saturdays.`);
   nt("nt-food", `kg CO₂e a year, global averages. Rice and mutton are neck and neck; chicken is small.`);
   nt("nt-commute", `A car would add <b>${((COMMUTE_KM * 52 * (WWF.car - WWF.bus)) / 1000).toFixed(2)} t</b> a year. The calculator rates a scooter slightly cleaner than the bus.`);
-  nt("nt-meat", `Week 1 had the Friday slip. Since then: <b>two meat days a week</b>. * = week still running.`);
+  nt("nt-meat", `Week 1 had the Friday slip. Since then: <b>two meat days a week</b>. * = Week 5 has only 2 days.`);
   nt("nt-bags", `<b>${M.bags}</b> bags refused since Day 8, about ${M.bagDays ? Math.round((M.bags / M.bagDays) * 365) : 0} a year at this pace.`);
   nt("nt-meter", `Whole-building units per week. The drop after week 1 is real but small: about <b>${Math.round((M.shareUnits * 12 * 0.7) / 4)} kg</b> CO₂e a year for my share.`);
   nt("nt-time", `Average hours a day. Screens take most of my day but almost none of my carbon.`);

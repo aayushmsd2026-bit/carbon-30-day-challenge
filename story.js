@@ -38,32 +38,21 @@
     <div style="--c:var(--navy)"><div class="n">0.00 t</div><p>What ${M.freeFridays} meat-free Friday${M.freeFridays === 1 ? "" : "s"} did to my WWF score. Its diet boxes are too broad to see them.</p></div>
     <div style="--c:var(--gold)"><div class="n" style="color:var(--navy)">${reShare}%</div><p>of my food emissions come from rice and eggs. Meat is ${meatShare}%, and most of that is one plate of mutton a week.</p></div>`;
 
-  // ---------- 01 Quiz ----------
+  // ---------- 01 Findings ----------
   const plate = { "Mutton (once a week)": foodNow.Mutton, "Chicken (once a week)": foodNow.Chicken, "Rice": foodNow.Rice, "Two eggs a day": foodNow.Eggs };
   const plateTop = Object.entries(plate).sort((a, b) => b[1] - a[1])[0][0];
   const plus5 = wwf({ ...START, hh: 5 }).total - startW.total;
   const Q = [
     { q: "Which item on my plate puts out the most CO₂e in a year?", opts: Object.keys(plate), right: plateTop,
       a: Object.entries(plate).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k}: ${kgs(v)} kg`).join(" · ") + `. I eat rice about ${M.riceMeals.toFixed(1)} times a day, and rice paddies give off methane.` },
-    { q: "How much did a month of meat-free Fridays lower my WWF score?", opts: ["0.8 t", "0.3 t", "0.1 t", "Not at all"], right: "Not at all",
+    { q: "How much did a month of meat-free Fridays lower my WWF score?", opts: ["0.8 t", "0.3 t", "0.1 t", "Not at all"], right: "Not at all. 0.0 t",
       a: "The calculator has three diet boxes: vegetarian, mixed and high-meat. Two meat days a week is still “mixed”, so food stays at 2.5 t. Using real food data, the saving is about " + kgs(fridaySaving) + " kg a year." },
     { q: "Per kilometre, which does the WWF calculator rate as cleaner: my bus or a petrol scooter?", opts: ["The bus", "The scooter", "They’re the same"], right: "The scooter",
       a: "It counts the bus at 0.1 kg CO₂e per km and a scooter at 0.09. On a packed Kathmandu bus, the real figure per passenger is probably far lower. The weak spot is the factor." },
-    { q: "If a fifth person moved in with my family, my footprint would…", opts: ["Go up", "Go down", "Stay the same"], right: "Go up",
+    { q: "If a fifth person moved in with my family, my footprint would…", opts: [], right: "Go up",
       a: `Up by ${t(plus5, 2)} t. The calculator charges 0.5 t for every person at home. Bills get shared, but the charge grows faster.` },
   ];
-  let answered = 0, correct = 0;
-  $("quizBox").innerHTML = Q.map((x, i) => `<div class="card q" id="q${i}"><h4>${esc(x.q)}</h4><div class="opts">${x.opts.map((o) => `<button type="button" data-q="${i}" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div><div class="ans"><span class="big">${esc(x.right)}</span>${esc(x.a)}</div></div>`).join("");
-  $("quizBox").addEventListener("click", (ev) => {
-    const b = ev.target.closest("button"); if (!b) return;
-    const i = +b.dataset.q, box = $("q" + i); if (box.classList.contains("done")) return;
-    box.classList.add("done"); answered++;
-    box.querySelectorAll("button").forEach((x) => { x.disabled = true; if (x.dataset.o === Q[i].right) x.classList.add("right"); });
-    if (b.dataset.o === Q[i].right) correct++; else b.classList.add("wrong");
-    $("quizScore").textContent = answered === Q.length
-      ? `You got ${correct} of ${Q.length}. ${correct === Q.length ? "Better than I did." : correct >= 2 ? "Not bad. I got one." : "Same as me. Keep scrolling."}`
-      : `${answered} of ${Q.length} answered.`;
-  });
+  $("quizBox").innerHTML = Q.map((x, i) => `<div class="card q"><h4>${esc(x.q)}</h4><span class="big">${esc(x.right)}</span><div class="ans">${esc(x.a)}</div></div>`).join("");
 
   // ---------- 03 Receipt ----------
   const startNoSwitch = wwf(START);
@@ -201,7 +190,7 @@
     ["Trips", (d) => d.filter((e) => e.trip).map((e) => e.trip).join(", ") || "–", (v) => v, ""],
     ["Meter (units that week)", meterOf, (v) => (v == null ? "–" : v), "low"],
   ];
-  $("weekTable").innerHTML = `<tr><th></th>${wk.map((d, i) => `<th>Week ${i + 1}<small>Days ${d[0].day}–${d[d.length - 1].day}${d.length < 7 ? ", so far" : ""}</small></th>`).join("")}</tr>` +
+  $("weekTable").innerHTML = `<tr><th></th>${wk.map((d, i) => `<th>Week ${i + 1}<small>Days ${d[0].day}–${d[d.length - 1].day}${d.length < 7 ? ", 2 days" : ""}</small></th>`).join("")}</tr>` +
     rowsW.map(([name, f, show, better]) => {
       const vals = wk.map(f), full = wk.map((d) => d.length === 7);
       const nums = vals.filter((v, i) => typeof v === "number" && full[i]);
@@ -325,7 +314,7 @@
   const brief = [
     ["Step 1 · Discover your carbon footprint", "Calculator completed; 5.8 t recorded with a screenshot; biggest parts identified (food and the household charge).", "#ba", true],
     ["Step 2 · Choose 3–5 changes", "Meat-free Fridays, switching off unused power, and refusing plastic bags.", "#changes", true],
-    ["Step 3 · Put the plan into action for 30 days", `A daily diary with meals, travel, gym, screens, power and plastic: ${M.n} of 30 days so far.`, "#diary", M.n >= cfg.days],
+    ["Step 3 · Put the plan into action for 30 days", `A daily diary with meals, travel, gym, screens, power and plastic: all ${M.n} of 30 days logged.`, "#diary", M.n >= cfg.days],
     ["Step 4 · Calculate again and reflect", "Day 30 result with the same assumptions; land and water as two links to the wider ecological footprint.", "#ba", !!fin],
     ["Step 5 · Reflection, 500–700 words", "Covers all five points: results, changes, discoveries, two ecological links and one habit to keep.", "#learned", true],
   ];

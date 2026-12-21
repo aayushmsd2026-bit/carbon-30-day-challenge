@@ -14,7 +14,7 @@
     <div class="wrap navrow">
       <a href="#top" class="brand">My Carbon Footprint</a>
       <div class="links" id="navLinks">
-        <a href="#quiz">Guess</a>
+        <a href="#quiz">Findings</a>
         <a href="#changes">Changes</a>
         <a href="#charts">Charts</a>
         <a href="#ba">Before &amp; after</a>
@@ -34,7 +34,7 @@
         <h1>I gave up Friday chicken, unplugged the router and refused plastic bags for a month. <em>The carbon calculator barely noticed.</em></h1>
         <p class="dek">A 30-day sustainability challenge for EDSD 512 at Kathmandu University. Lived in Kaushaltar, Bhaktapur, from 17 November to 16 December 2026, logged every day and checked against the WWF India Carbon Footprint Calculator.</p>
         <div class="dots" id="dots"></div>
-        <div class="dotkey"><span style="--c:var(--ring)">day logged</span><span style="--c:var(--gold)">meat day</span><span class="open">to come</span></div>
+        <div class="dotkey"><span>meat-free day</span><span>meat day</span></div>
         <p class="disclose" id="progText"></p>
       </div>
       <div class="hero-side">
@@ -57,9 +57,8 @@
 
     <section id="quiz" class="band">
       <div class="wrap">
-        <div class="head"><div><h2>Guess first</h2></div><p class="lede">Four things I got wrong before this month. Tap an answer to see the numbers.</p></div>
+        <div class="head"><div><h2>Four findings</h2></div><p class="lede">What the month showed. Each one surprised me, and each one changes how I read the calculator.</p></div>
         <div class="quiz" id="quizBox"></div>
-        <p class="score" id="quizScore"></p>
       </div>
     </section>
 
@@ -72,7 +71,7 @@
 
     <section id="charts" class="band">
       <div class="wrap">
-        <div class="head"><div><h2>The month in charts</h2></div><p class="lede">Each chart comes from my diary and the WWF calculator, and updates every night. Hover over or tap any bar or point to see its exact value.</p></div>
+        <div class="head"><div><h2>The month in charts</h2></div><p class="lede">Each chart comes from my 30-day diary and the WWF calculator. Hover over or tap any bar or point to see its exact value.</p></div>
         <div class="dash">
           <figure class="card chart"><figcaption><h3>Where I stand</h3><p>Tonnes CO₂e per person per year</p></figcaption><div id="ch-stand"></div><p class="cn" id="nt-stand"></p></figure>
           <figure class="card chart"><figcaption><h3>What my 5.8 t is made of</h3><p>WWF calculator, Day 1</p></figcaption><div id="ch-donut"></div><p class="cn" id="nt-donut"></p></figure>
@@ -142,7 +141,7 @@
 
     <section id="levers" class="band band-mist">
       <div class="wrap">
-        <div class="head"><div><h2>What would change my score?</h2></div><p class="lede">If I made just one of these changes, how much would my WWF score move in a year? Navy bars lower it, red bars raise it.</p></div>
+        <div class="head"><div><h2>What would change my score?</h2></div><p class="lede">If I made just one of these changes, how much would my WWF score move in a year? Green bars lower it, orange bars raise it.</p></div>
         <div class="card chartcard" id="leverChart"></div>
       </div>
     </section>
@@ -176,7 +175,7 @@
           </div>
           <div>
             <h3 class="sub">Calendar</h3>
-            <div class="legend"><span><i class="dot done"></i>Done</span><span><i class="dot meat"></i>Meat day</span><span><i class="dot today"></i>Today</span><span><i class="dot up"></i>Upcoming</span></div>
+            <div class="legend"><span><i class="dot done"></i>Done</span><span><i class="dot meat"></i>Meat day</span></div>
             <div class="cal" id="cal"></div>
           </div>
         </div>
