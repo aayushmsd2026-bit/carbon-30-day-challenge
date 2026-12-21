@@ -283,9 +283,12 @@
     <div class="ba-top">
       <div class="ba-n"><div class="v">${t(startW.total)} t</div><div class="cap"><b>Day 1</b> · 17 Nov</div></div>
       <svg class="ba-arrow" viewBox="0 0 32 16" width="40" height="20" aria-hidden="true"><path d="M2 8h26M21 2l7 6-7 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <div class="ba-n"><div class="v ${fin ? "" : "proj"}">${endTotal.toFixed(1)} t</div><div class="cap"><b>Day 30</b> · ${fin ? "16 Dec, same formula with the diary’s inputs" : `projected from Days 1–${M.n}`}</div></div>
+      <div class="ba-n"><div class="v ${fin ? "" : "proj"}">${endTotal.toFixed(1)} t</div><div class="cap"><b>Day 30</b> · ${fin ? "same calculator, the diary’s inputs" : `projected from Days 1–${M.n}`}</div></div>
     </div>
-    <a class="ba-shot" href="${cfg.baseline.screenshot}" target="_blank" rel="noopener"><img src="${cfg.baseline.screenshot}" alt="Day 1 calculator screenshot"><span>Day 1 result in the WWF calculator</span></a>
+    <div class="ba-shots">
+      <a class="ba-shot" href="${cfg.baseline.screenshot}" target="_blank" rel="noopener"><img src="${cfg.baseline.screenshot}" alt="WWF calculator result on Day 1: 5.8 tonnes"><span><b>Day 1</b> in the WWF calculator</span></a>
+      ${fin && fin.screenshot ? `<a class="ba-shot" href="${fin.screenshot}" target="_blank" rel="noopener"><img src="${fin.screenshot}" alt="WWF calculator result on Day 30: ${fin.total} tonnes"><span><b>Day 30</b> in the WWF calculator</span></a>` : ""}
+    </div>
     <p class="aside">The number hardly moves because the calculator only listens to what it asks about. My biggest change, a meat-free Friday, sits inside a “mixed diet” box that doesn’t change. The small shifts you can see are a few more bus kilometres, a little less screen time and a little less electricity.</p></div>
     <div class="card" style="padding:26px"><h3 class="sub">By category, tonnes CO₂e a year</h3><div class="pairs">${cats.map((c) => `<div class="pair"><span class="lbl">${c}</span>
       <span class="bars"><i class="s" style="width:${(startW.parts[c] / maxC) * 100}%"></i><i class="e" style="width:${(endW.parts[c] / maxC) * 100}%"></i></span>

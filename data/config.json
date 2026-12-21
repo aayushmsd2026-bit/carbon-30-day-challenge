@@ -54,7 +54,9 @@
   "final": {
     "total": 5.8,
     "exact": 5.75,
-    "method": "WWF India formula with the diary's measured inputs"
+    "method": "WWF India formula with the diary's measured inputs",
+    "screenshot": "assets/final-footprint.jpg",
+    "measured": "Re-run on the WWF India calculator on 21 Dec 2026 with the diary's Day 30 inputs"
   },
   "routine": {
     "Sunday": {

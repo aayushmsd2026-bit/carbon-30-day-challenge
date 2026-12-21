@@ -204,6 +204,8 @@ h3.sub { font-family: var(--display); font-size: 15px; font-weight: 700; color: 
 .ba-n .v.proj { color: var(--stone); }
 @media (prefers-color-scheme: dark) { .ba-n .v { color: var(--offwhite); } .ba-n .v.proj { color: #B3C2D4; } }
 .ba-arrow { color: var(--red); flex: none; margin-bottom: 28px; }
+.ba-shots { display: flex; gap: 22px; flex-wrap: wrap; margin-top: 24px; }
+.ba-shots .ba-shot { margin-top: 0; }
 .ba-shot { display: inline-flex; gap: 12px; align-items: center; text-decoration: none; font-size: 13px; color: var(--muted); margin-top: 24px; }
 .ba-shot img { width: 110px; border-radius: 10px; border: 1px solid var(--line); box-shadow: 0 6px 16px rgba(46, 43, 40, .1); }
 .pairs { display: grid; gap: 12px; }
