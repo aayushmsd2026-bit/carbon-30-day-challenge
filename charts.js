@@ -7,7 +7,7 @@
   if (!E.length) return;
   const { WWF, START, COMMUTE_KM, wwf, food, measure, sum, avg } = Model;
   const M = measure(E);
-  const C = { navy: "var(--navy)", red: "var(--red)", ring: "var(--ring)", gold: "var(--gold)", pink: "var(--pink)", sage: "var(--sage)", border: "var(--border)", stone: "var(--stone)", palegold: "#EBD9A6" };
+  const C = { navy: "var(--navy)", red: "var(--red)", ring: "var(--ring)", gold: "var(--gold)", pink: "var(--pink)", sage: "var(--sage)", border: "var(--border)", stone: "var(--stone)", palegold: "var(--straw-soft)" };
   const f1 = (x) => (Math.round(x * 10) / 10).toFixed(1);
 
   const startW = wwf(START);
@@ -123,7 +123,7 @@
     const fd = Object.entries(foodNow).sort((a, b) => b[1] - a[1]);
     vbars($("ch-food"), fd.map(([k, v], i) => ({ k: k.replace("Dal and pulses", "Dal").replace("Vegetables", "Veg"), v, c: [C.navy, C.red, C.gold, C.ring, C.pink, C.border][i] })), { unit: "", tipUnit: " kg CO₂e a year" });
     hbars($("ch-commute"), [
-      { k: "Bus (mine)", v: (COMMUTE_KM * 52 * WWF.bus) / 1000, c: C.navy },
+      { k: "Bus (mine)", v: (COMMUTE_KM * 52 * WWF.bus) / 1000, c: C.moss || "var(--moss)" },
       { k: "Petrol scooter", v: (COMMUTE_KM * 52 * WWF.scooter) / 1000, c: C.ring },
       { k: "Petrol car", v: (COMMUTE_KM * 52 * WWF.car) / 1000, c: C.red },
     ], { unit: " t", dp: 2 });
@@ -142,7 +142,7 @@
   const nt = (id, html) => { const n = $(id); if (n) n.innerHTML = html; };
   nt("nt-stand", `I start at <b>${(startW.total / 2000).toFixed(1)}×</b> the average person in Nepal, and above the world average.`);
   nt("nt-donut", `Food and the fixed household charge make up <b>${Math.round(((startW.parts.Food + startW.parts.Household) / startW.total) * 100)}%</b>.`);
-  nt("nt-vs", `Navy: WWF calculator. Gold: my estimate. Only food differs: <b>${(nowW.parts.Food / 1000).toFixed(1)} t</b> vs <b>${(estFood / 1000).toFixed(2)} t</b>.`);
+  nt("nt-vs", `Black: WWF calculator. Gold: my estimate. Only food differs: <b>${(nowW.parts.Food / 1000).toFixed(1)} t</b> vs <b>${(estFood / 1000).toFixed(2)} t</b>.`);
   nt("nt-screen", `Gold dots are Saturdays. I told the calculator 11 h; the diary says <b>${f1(M.screenAvg)} h</b>.`);
   nt("nt-gym", `<b>${E.filter((e) => e.gym_min > 0).length} of ${M.n}</b> days, ${Math.round(M.gymMin / 60)} hours in total. Gold bars are Saturdays.`);
   nt("nt-food", `kg CO₂e a year, global averages. Rice and mutton are neck and neck; chicken is small.`);

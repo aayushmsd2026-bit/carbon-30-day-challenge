@@ -300,8 +300,7 @@
   const LD = land(fx), WT = water(fx), sL = sum(Object.values(LD)), sW = sum(Object.values(WT));
   const ropani = (m2) => m2 / 508.72;
   const tank = (l) => l / 6000;
-  const RANK = ["var(--navy)", "var(--sage)", "var(--pink)", "#B5BEA4", "#EED3CB", "var(--border)"];
-  const stackBar = (obj, total) => { const es = Object.entries(obj).sort((a, b) => b[1] - a[1]);
+  const stackBar = (obj, total, top = "var(--straw)") => { const RANK = [top, "var(--moss)", "var(--ember-soft)", "var(--moss-soft)", "var(--straw-soft)", "var(--border)"]; const es = Object.entries(obj).sort((a, b) => b[1] - a[1]);
     return `<div class="stack tall">${es.map(([k, v], i) => `<i style="width:${(v / total) * 100}%;background:${RANK[i]}" title="${k}: ${Math.round((v / total) * 100)}%"></i>`).join("")}</div>
     <div class="keys">${es.map(([k, v], i) => `<span style="--c:${RANK[i]}">${k} ${Math.round((v / total) * 100)}%</span>`).join("")}</div>`; };
   const ropGrid = () => { const tot = ropani(sL), mut = ropani(LD.Mutton), n = Math.ceil(tot);
@@ -311,14 +310,14 @@
   $("beyondBox").innerHTML = `
     <article class="card eco"><h3><span class="topic">Land.</span> One plate of mutton a week takes ${Math.round((LD.Mutton / sL) * 100)}% of the farmland behind my food.</h3>
       <div class="big">${ropani(LD.Mutton).toFixed(1)} ropani</div><div class="muted small">of land a year for Wednesday mutton, out of ${ropani(sL).toFixed(1)} ropani for everything I eat</div>
-      ${ropGrid()}<div class="keys"><span style="--c:var(--navy)">mutton</span><span style="--c:var(--sage)">everything else</span><span>1 square = 1 ropani</span></div>
+      ${ropGrid()}<div class="keys"><span style="--c:var(--straw)">mutton</span><span style="--c:var(--moss-soft)">everything else</span><span>1 square = 1 ropani</span></div>
       ${stackBar(LD, sL)}
       <p>Sheep and goats need wide grazing land and feed crops. Swapping that one weekly plate for chicken would free about ${ropani(LD.Mutton - LD.Mutton * (12.22 / 369.81)).toFixed(1)} ropani a year, more than every other change on my plate put together.</p></article>
     <article class="card eco"><h3><span class="topic">Water.</span> Rice is ${Math.round((WT.Rice / sW) * 100)}% of the fresh water behind my food.</h3>
       <div class="big">${Math.round(WT.Rice / 1000).toLocaleString("en-US")},000 L</div><div class="muted small">a year for my rice, about ${riceTanks} water tankers</div>
       <div class="tanks">${Array.from({ length: tanks }, (_, i) => `<i class="${i < riceTanks ? "r" : ""}"></i>`).join("")}</div>
-      <div class="keys"><span style="--c:var(--navy)">rice</span><span style="--c:var(--sage)">everything else</span><span>1 tanker = 6,000 L</span></div>
-      ${stackBar(WT, sW)}
+      <div class="keys"><span style="--c:var(--glacier)">rice</span><span style="--c:var(--glacier-soft)">everything else</span><span>1 tanker = 6,000 L</span></div>
+      ${stackBar(WT, sW, "var(--glacier)")}
       <p>Paddy fields are flooded, so rice is thirsty. At home we also buy a tanker every month, pumped from groundwater the valley is already short of. Saving water at home and a little less rice would ease both.</p></article>`;
 
   // ---------- The brief, step by step ----------
